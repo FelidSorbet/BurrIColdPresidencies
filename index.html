@@ -9,134 +9,182 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0e1a33;--navy2:#16264a;--paper:#f3efe4;--ink:#1b2236;--gold:#d4a72c;--red:#b3202a;--blue:#2c5aa0;--decl:#4349C0;--manu:#4CAF50;--auto:#E4E73B;--head:"Oswald","Impact",sans-serif;--body:"Libre Caslon Text",Georgia,serif;--ph:84px}
-@media(max-width:600px){:root{--ph:62px}}
+/* ===== COLORS & SIZES: edit here ===== */
+:root{
+  --decl:#4349C0; --manu:#4CAF50; --auto:#E4E73B; --rep:#ff4444;   /* bill types (used everywhere) */
+  --flag-blue:#1236d4; --flag-black:#0b0b0d; --silver:#d7dae4; --paper:#eceef4; --ink:#12151f;
+  --panel:5,7,15;                 /* RGB of the translucent timeline panel */
+  --backdrop:url(img/backdrop.jpg);
+  --head:"Oswald","Impact",sans-serif; --body:"Libre Caslon Text",Georgia,serif;
+  --ph:68px; --ml:64px; --sx:28px;  /* portrait size, left gutter, spine x-position */
+  --stripes:linear-gradient(var(--flag-blue) 0 24%,#fff 24% 33%,var(--flag-black) 33% 67%,#fff 67% 76%,var(--flag-blue) 76%);
+}
+@media(max-width:600px){:root{--ph:52px;--ml:42px;--sx:16px}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--navy);color:var(--paper);font:16px/1.6 var(--body);overflow-x:hidden}
-body::before{content:"";display:block;height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 40px,var(--paper) 40px 80px)}
+body{margin:0;background:#05070f var(--backdrop) center/cover fixed no-repeat;color:var(--paper);font:16px/1.6 var(--body);overflow-x:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-.hero{text-align:center;padding:64px 20px 36px}
-.hero h1{font:600 clamp(2.4rem,8vw,4.8rem)/1 var(--head);margin:.2em 0 .1em;letter-spacing:.03em;color:var(--paper);text-shadow:0 3px 0 var(--red)}
-.hero p{max-width:34em;margin:0 auto;color:#c9d3ea}
-.stars{color:var(--gold);letter-spacing:.5em;font-size:1.1rem}
-.bar{position:sticky;top:0;z-index:20;background:rgba(14,26,51,.94);backdrop-filter:blur(6px);border-bottom:2px solid var(--gold);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:8px 10px}
-.chip{border:2px solid var(--c,var(--gold));background:var(--c,var(--gold));color:#111;border-radius:999px;padding:2px 14px;font:500 .9rem var(--head);letter-spacing:.04em}
-.chip[aria-pressed=false]{background:transparent;color:var(--paper);opacity:.6}
-#tl{position:relative;max-width:980px;margin:0 auto}
-#tl svg{position:absolute;inset:0;pointer-events:none}
-.seg{fill:none;stroke:var(--gold);stroke-width:3;stroke-dasharray:1 9;stroke-linecap:round}
-.node{position:absolute;translate:-50% -50%;background:none;border:0;padding:0;text-align:center;width:150px}
-.node .cap{display:block;margin-top:6px;font:500 1rem/1.15 var(--head);letter-spacing:.04em;text-shadow:0 2px 6px #000}
-.node .cap small{display:block;font:400 .72rem var(--body);color:#aeb9d4;letter-spacing:0}
-.ph{position:relative;display:block;margin:0 auto;width:var(--ph);height:var(--ph);border-radius:50%;border:4px solid var(--gold);background:var(--navy2);overflow:hidden;box-shadow:0 0 0 3px var(--navy),0 6px 16px #0008;transition:transform .2s}
-.node:hover .ph{transform:scale(1.07)}
-.ph::before{content:attr(data-i);position:absolute;inset:0;display:grid;place-items:center;font:600 1.5rem var(--head);color:var(--gold)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.stripe{height:18px;background:var(--stripes)}
+.hero{height:200px;background:var(--stripes);display:grid;place-items:center}
+.hero svg{width:150px;height:150px;filter:drop-shadow(0 4px 10px #000a)}
+.panel{width:min(900px,100%);background:linear-gradient(90deg,rgba(var(--panel),.94) 0,rgba(var(--panel),.86) 62%,rgba(var(--panel),0) 100%);padding:0 34px 0 22px}
+@media(max-width:900px){.panel{background:rgba(var(--panel),.9);padding:0 14px}}
+.title{padding:34px 0 22px}
+.title h1{font:600 clamp(2.2rem,7vw,3.8rem)/1.05 var(--head);margin:0 0 .2em;letter-spacing:.02em}
+.title p{margin:0;max-width:34em;color:#b8bfd6}
+.bar{position:sticky;top:0;z-index:20;background:rgba(5,7,15,.95);border-bottom:3px solid var(--flag-blue);display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px}
+.chipf{border:2px solid var(--c,var(--silver));background:var(--c,var(--silver));color:#111;border-radius:999px;padding:1px 14px;font:500 .9rem var(--head);letter-spacing:.03em}
+.chipf[aria-pressed=false]{background:transparent;color:var(--paper);opacity:.55}
+#tl{position:relative;padding:10px 0 0 var(--ml)}
+#tl::before{content:"";position:absolute;left:var(--sx);top:0;bottom:60px;border-left:3px dotted var(--silver)}
+.node{position:relative;display:flex;align-items:center;gap:14px;width:100%;max-width:480px;text-align:left;background:rgba(255,255,255,.08);border:1px solid #ffffff40;border-left:5px solid var(--flag-blue);border-radius:4px;padding:10px 14px 10px 10px;transition:background .2s}
+.node:hover{background:rgba(255,255,255,.16)}
+.node::before{content:"";position:absolute;top:50%;left:calc(var(--sx) - var(--ml) - 5px);width:calc(var(--ml) - var(--sx));border-top:3px solid var(--silver)}
+.node::after{content:"";position:absolute;top:50%;left:calc(var(--sx) - var(--ml) - 15px);width:22px;height:22px;translate:0 -50%;border-radius:50%;background:var(--flag-blue);border:4px solid #fff}
+.node b{display:block;font:600 1.45rem/1.1 var(--head);letter-spacing:.03em}
+.node small{display:block;color:#b8bfd6;font-size:.78rem;line-height:1.35}
+.ph{position:relative;flex:none;display:block;width:var(--ph);height:var(--ph);border-radius:50%;border:3px solid #fff;background:#1a2040;overflow:hidden}
+.ph::before{content:attr(data-i);position:absolute;inset:0;display:grid;place-items:center;font:600 1.4rem var(--head);color:var(--silver)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.dot{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border:0;background:none;padding:0}
-.dot::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--c);border:2px solid var(--navy);transition:transform .15s}
-.dot:hover::after,.dot:focus-visible::after{transform:scale(1.6)}
-.dot.decl{--c:var(--decl)}.dot.manu{--c:var(--manu)}.dot.auto{--c:var(--auto)}
-.dot.rep::after{background:transparent;border:2px solid var(--c);opacity:.7}
-body.h-decl .dot.decl,body.h-manu .dot.manu,body.h-auto .dot.auto,body.h-rep .dot.rep{display:none}
-.end{position:absolute;translate:-50% -50%;text-align:center;width:220px}
-.seal{width:84px;height:84px;margin:0 auto 6px;border-radius:50%;border:4px double var(--gold);display:grid;place-items:center;font:600 .85rem/1.1 var(--head);color:var(--gold);background:var(--navy2)}
-.rv{opacity:0;transition:opacity .7s ease,transform .7s ease}
-.rv.in{opacity:1}
-.node.rv{transform:translateY(18px)}.node.rv.in{transform:none}
-.dot.rv{transition-duration:.5s}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none!important;transition:none}html{scroll-behavior:auto}}
-.sect{max-width:760px;margin:0 auto;padding:70px 18px 80px;text-align:center}
-.sect h2{font:600 2rem var(--head);letter-spacing:.04em;margin:0 0 .3em}
-#cmp{width:100%;max-width:520px;height:auto;margin:16px auto;display:block}
-#cmp .pt{cursor:pointer}
-#cmp .pt:hover circle{stroke:#fff;stroke-width:2}
-.key{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 12px;text-align:left}
-.key button{background:none;border:0;padding:3px 0;text-align:left;width:100%}
-.key b{display:inline-block;width:1.7em;height:1.7em;line-height:1.7em;text-align:center;border-radius:50%;background:var(--gold);color:#111;font:600 .8rem var(--head);margin-right:.5em}
-footer{text-align:center;padding:26px;color:#8f9cbd;font-size:.85rem;border-top:2px solid var(--gold)}
-dialog{width:min(640px,calc(100vw - 16px));max-height:90vh;padding:0;border:0;border-radius:6px;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px #000c;overflow:auto}
+.bills{display:grid;grid-template-rows:repeat(var(--rows),1fr);grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-flow:column;gap:0 10px;padding:6px 0}
+.chip{position:relative;display:flex;align-items:center;gap:8px;min-width:0;height:28px;align-self:center;background:rgba(var(--panel),.75);border:0;border-left:4px solid var(--c);padding:0 10px;text-align:left;font:.82rem/1 var(--body);transition:background .15s}
+.chip:hover{background:rgba(255,255,255,.15)}
+.chip .t{flex:none;color:var(--c);font:500 .72rem var(--head);letter-spacing:.04em}
+.chip .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.c0::before{content:"";position:absolute;left:calc(var(--sx) - var(--ml) - 10px);top:50%;width:12px;height:12px;translate:0 -50%;border-radius:50%;background:var(--c);border:2px solid #05070f}
+.chip.c0::after{content:"";position:absolute;left:calc(var(--sx) - var(--ml) - 4px);width:calc(var(--ml) - var(--sx));top:50%;border-top:2px solid var(--c);opacity:.6}
+.chip.rp{opacity:.55}.chip.rp .n{text-decoration:line-through}
+.decl{--c:var(--decl)}.manu{--c:var(--manu)}.auto{--c:var(--auto)}.rep{--c:var(--rep)}
+body.h-decl .chip.decl,body.h-manu .chip.manu,body.h-auto .chip.auto,body.h-rep .chip.rep,body.h-rp .chip.rp{display:none}
+@media(max-width:600px){.chip .t{display:none}.chip{font-size:.76rem;padding:0 6px}}
+.end{position:relative;display:flex;align-items:center;gap:12px;padding:10px 0 20px;font:600 1.3rem var(--head)}
+.end::before{content:"";position:absolute;left:calc(var(--sx) - var(--ml) - 15px);top:50%;width:22px;height:22px;translate:0 -50%;border-radius:50%;background:#fff;border:4px solid var(--flag-blue)}
+.end svg{width:70px;height:70px}
+.rv{opacity:0;translate:-14px 0;transition:opacity .6s ease,translate .6s ease}
+.rv.in{opacity:1;translate:0 0}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;transition:none}html{scroll-behavior:auto}}
+.sect{padding:50px 0 60px}
+.sect h2{font:600 2rem var(--head);letter-spacing:.03em;margin:0 0 .2em}
+#cmp{width:100%;max-width:560px;height:auto;display:block;margin:14px 0}
+#cmp .pt{cursor:pointer}#cmp .pt:hover circle{stroke:#fff;stroke-width:2.5}
+.key{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px 12px}
+.key button{background:none;border:0;padding:3px 0;text-align:left}
+.key b{display:inline-block;width:1.7em;height:1.7em;line-height:1.7em;text-align:center;border-radius:50%;background:var(--silver);color:#111;font:600 .8rem var(--head);margin-right:.5em}
+footer{background:rgba(var(--panel),.95);color:#8f9cbd;font-size:.85rem;padding:18px;text-align:center}
+dialog{width:min(660px,calc(100vw - 16px));max-height:90vh;padding:0;border:0;border-radius:6px;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px #000c;overflow:auto}
 dialog::backdrop{background:#050a16d9}
 dialog[open]{animation:pop .22s ease-out}
 @keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
 @media(max-width:600px){dialog{margin:auto auto 0;border-radius:14px 14px 0 0}}
-.dh{background:var(--navy);color:var(--paper);padding:14px 52px 12px 18px;border-bottom:5px solid var(--c,var(--gold))}
+.dh{position:relative;background:var(--flag-black);color:var(--paper);padding:22px 52px 12px 18px;border-bottom:6px solid var(--c,var(--flag-blue))}
+.dh::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--stripes)}
 .dh h3{margin:0;font:600 1.6rem/1.15 var(--head);letter-spacing:.03em}
-.dh p{margin:0;font-size:.8rem;color:#b9c4e0}
-.x{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:#ffffff22;color:#fff;font-size:1.4rem;line-height:1}
+.dh p{margin:0;font-size:.82rem;color:#b9c4e0}
+.x{position:absolute;top:14px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:#ffffff26;color:#fff;font-size:1.4rem;line-height:1}
 .db{padding:16px 18px 22px}
-.pair{display:flex;gap:16px;justify-content:center;margin-bottom:14px}
-.pair figure{margin:0;text-align:center;font-size:.8rem;width:130px}
-.pair .ph{--ph:110px;border-color:var(--navy)}
-.pair .ph::before{color:var(--navy)}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin:12px 0}
-.facts div{background:#e4ddc9;padding:6px 8px;border-radius:4px;text-align:center}
-.facts b{display:block;font:600 1.5rem/1.1 var(--head)}
-.facts span{font-size:.75rem}
+.pair{display:flex;gap:18px;justify-content:center;margin-bottom:14px}
+.pair figure{margin:0;text-align:center;font-size:.8rem;width:140px}
+.pair .ph{--ph:112px;margin:0 auto 4px;border-color:var(--flag-black)}.pair .ph::before{color:var(--flag-blue)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:12px 0}
+.facts div{background:#dde0ea;padding:6px 8px;border-radius:4px;text-align:center}
+.facts b{display:block;font:600 1.5rem/1.1 var(--head)}.facts span{font-size:.75rem}
 .split{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:6px 0 2px}
-.tag{display:inline-block;background:var(--c);color:#111;padding:0 10px;border-radius:3px;font:500 .85rem var(--head);letter-spacing:.05em}
-.bill{margin:0 0 .6em;white-space:pre-line}
+.db h4{font:600 1.05rem var(--head);letter-spacing:.04em;margin:16px 0 2px}
+.db p{margin:0 0 .6em}
+.tag{display:inline-block;background:var(--c);color:#111;padding:0 10px;margin-right:6px;border-radius:3px;font:500 .85rem var(--head);letter-spacing:.05em}
+.pre{white-space:pre-line}
 </style>
 </head>
 <body>
-<header class="hero">
-  <div class="stars">★ ★ ★ ★ ★</div>
-  <h1>The BurrICold Presidency</h1>
-  <p id="sub">Loading the record…</p>
-</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="flake" viewBox="-50 -50 100 100"><g stroke="currentColor" stroke-width="5.5" stroke-linecap="square" fill="none">
+<g id="arm"><path d="M0 0V-46M0 -20L-13 -33M0 -20L13 -33M0 -33L-9 -42M0 -33L9 -42"/></g>
+<use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></g></symbol>
+<symbol id="emb" viewBox="-52 -52 104 104"><polygon points="0,-50 43,-25 43,25 0,50 -43,25 -43,-25" fill="#0b0b0d"/><use href="#flake" x="-33" y="-33" width="66" height="66" color="#fff"/></symbol>
+</defs></svg>
+<div class="stripe"></div>
+<header class="hero" id="hero"><svg viewBox="-52 -52 104 104" role="img" aria-label="BurrICold emblem"><use href="#emb"/></svg></header>
 <div class="bar" role="group" aria-label="Filter bills">
-  <button class="chip" style="--c:var(--decl)" data-k="decl" aria-pressed="true">Declarative</button>
-  <button class="chip" style="--c:var(--manu)" data-k="manu" aria-pressed="true">Manual</button>
-  <button class="chip" style="--c:var(--auto)" data-k="auto" aria-pressed="true">Automatic</button>
-  <button class="chip" style="--c:#8a93ab" data-k="rep" aria-pressed="true">Repealed</button>
+  <button class="chipf" style="--c:var(--decl)" data-k="decl" aria-pressed="true">Declarative</button>
+  <button class="chipf" style="--c:var(--manu)" data-k="manu" aria-pressed="true">Manual</button>
+  <button class="chipf" style="--c:var(--auto)" data-k="auto" aria-pressed="true">Automatic</button>
+  <button class="chipf" style="--c:var(--rep)" data-k="rep" aria-pressed="true">Repeal</button>
+  <button class="chipf" style="--c:#8a93ab" data-k="rp" aria-pressed="true">Repealed bills</button>
 </div>
-<main>
+<main class="panel">
+  <div class="title"><h1>The BurrICold Presidency</h1><p id="sub">Loading the record…</p></div>
   <div id="tl"></div>
   <section class="sect" id="compass">
-    <div class="stars">★ ★ ★</div>
     <h2>The Political Compass</h2>
     <p>Where each presidency landed, judged only on the bills it passed. Tap a number to open that dossier.</p>
-    <svg id="cmp" viewBox="0 0 440 440" role="img" aria-label="Political compass with twelve presidencies"></svg>
+    <svg id="cmp" viewBox="0 0 520 500" role="img" aria-label="Political compass with twelve presidencies"></svg>
     <ul class="key" id="key"></ul>
   </section>
 </main>
 <footer>The presidential era ends December 2026. Congress is next.</footer>
+<div class="stripe"></div>
 <dialog id="dlg" aria-label="Dossier"><button class="x" aria-label="Close">×</button><div id="dc"></div></dialog>
 
 <script>
-/* ===== CONFIG: tweak these ===== */
+/* ===== CONFIG ===== */
 const CONFIG={
-  dataUrl:'presidencies.json',     // path to your data file
-  scheduledEnd:'2026-12-24',       // end date for whoever is still in office
-  minSegment:180,                  // shortest stretch between presidents (px)
-  pxPerBill:32,                    // extra length per bill (px)
-  endLabel:'Congress',             // text on the final seal
-  animate:true                     // false = no fade-ins
+  dataUrl:'presidencies.json',
+  scheduledEnd:'2026-12-24',   // end date for whoever is still in office
+  segment:420,                 // height of every president's stretch (px)
+  endLabel:'Congress',
+  flagImage:'',                // optional: e.g. 'img/flag.jpg' to replace the CSS flag in the hero
+  animate:true
 };
-/* ===== PROFILES: key = "First name" or "First name N" for two-termers ===== */
+/* ===== PROFILES: a = record analysis, f = why the compared figure fits ===== */
 const IMG='img/presidents/',FIG='img/figures/';
 const PROFILE={
-'Corey 1':{img:'corey-1.jpg',fig:'Andrew Jackson',figImg:'andrew-jackson.jpg',x:5,y:5,why:'Legalized slavery and listed named people for sale, pushed "peak nationalism," and made meth the only legal drug. Jackson was a slaveholding nationalist populist.'},
-'Maxx 1':{img:'maxx-1.jpg',fig:'Muammar Gaddafi',figImg:'muammar-gaddafi.jpg',x:-2,y:4,why:'Declared the president immortal, appointed a personal bodyguard and a first lady, and promised state-funded gifts. A strongman with a taste for spectacle.'},
-'Carter 1':{img:'carter-1.jpg',fig:'Donald Trump',figImg:'donald-trump.jpg',x:5,y:4,why:'Built "the best wall" to keep out "illegals," paid for by a private contractor, then declared himself not Hitler.'},
-'Aubrey':{img:'aubrey.jpg',fig:'Henry VIII',figImg:'henry-viii.jpg',x:0,y:8,why:'Beatings over pickles, mouth-taping for being annoying, a buzz cut ban, and an execution decree. Rule by personal whim, with no economic content.'},
-'Ethan 1':{img:'ethan-1.jpg',fig:'Theodore Roosevelt',figImg:'theodore-roosevelt.jpg',x:1,y:5,why:'Protected property from seagulls, protected jobs from AI, and ordered citizens to touch grass or do pushups. Roosevelt preached the strenuous life.'},
-'Spencer':{img:'spencer.jpg',fig:'Otto von Bismarck',figImg:'otto-von-bismarck.jpg',x:0,y:3,why:'Drafted a cabbage ball team, purged lurkers, and created a citizenship caste, yet capped presidential output. A conservative state-builder.'},
-'Mackenzie':{img:'mackenzie.jpg',fig:'Mahatma Gandhi',figImg:'mahatma-gandhi.jpg',x:-3,y:-2,why:'Ended a speech mandate ("War is over") and offered restitution instead of punishment. Only four bills, so confidence is low.'},
-'Corey 2':{img:'corey-2.jpg',fig:'Bernie Sanders',figImg:'bernie-sanders.jpg',x:-4,y:-1,why:'Passed 28 bills, repealed 11 of them, put policy to polls, and apologized publicly. Proceeds of the Blood Repo were shared by all.'},
-'Ethan 2':{img:'ethan-2.jpg',fig:'Joseph Stalin',figImg:'joseph-stalin.jpg',x:1,y:6,why:'Filleted lurkers, executed "5th brothers," erased Gligers, and banned a name. The comparison is style only; Stalin\u2019s economics were far more left.'},
-'Maxx 2':{img:'maxx-2.jpg',fig:'Lee Kuan Yew',figImg:'lee-kuan-yew.jpg',x:0,y:5,why:'Banned certain speech, set an informant mandate, and promised pets only to households that meet standards. Strict and paternalist.'},
-'Carter 2':{img:'carter-2.jpg',fig:'Caligula',figImg:'caligula.jpg',x:-1,y:7,why:'Named himself pope, made a holy day punishable by death, ordered a firing squad, and gave everyone the day off for GTA 6. Bread and circuses.'},
-'Christian':{img:'christian.jpg',fig:'Ronald Reagan',figImg:'ronald-reagan.jpg',x:2,y:2,why:'Folksy proclamations, group photos, a day of mourning, and a $20 private bounty. Ceremonial, with little enforcement.'}
+'Corey 1':{img:'corey-1.jpg',fig:'Andrew Jackson',figImg:'andrew-jackson.jpg',x:5,y:5,
+a:'Thirteen of fourteen bills were declarative, so he mostly spoke rather than enforced, but what he said leans nationalist and hierarchical. He legalized slavery (#1), named the first two people to be sold and priced one at $50 (#12), called for "peak nationalism" (#8), banned every drug but meth (#3), and ordered immediate deportation for any pizza that is not cheese or pepperoni (#4), which he undid by repeal (#5). The rest is whimsy (#6, #9, #11), which keeps him moderate rather than extreme.',
+f:'Jackson owned slaves and defended slavery, cast himself as the voice of ordinary citizens, and was a hard nationalist who carried out the forced removal of Native nations. The match is in the ideas (a market in people plus nationalism), not the scale: Jackson\u2019s policies were real and Corey\u2019s were mostly declarations.'},
+'Maxx 1':{img:'maxx-1.jpg',fig:'Muammar Gaddafi',figImg:'muammar-gaddafi.jpg',x:-2,y:4,
+a:'Maxx 1 governed through spectacle and loyalty. He declared the president immortal and killable only by a hidden object (#19), picked a bodyguard by contest (#15), appointed a treasurer (#20) and named Aubrey first lady (#26). Two automatic rules forced everyone\u2019s speech (#16, #25) before he repealed one himself (#21), and he threatened a "Tungsten Cube Squad" (#17) and a mass migration enforced by "elimination" (#18). The one economic signal is #22: the president funds a body pillow for every birthday "for the rest of time," a state-financed handout, which tilts him slightly left.',
+f:'Gaddafi ruled through a personality cult, a hand-picked guard (his female bodyguards were famous) and theatrical decrees, while his Green Book rhetoric mixed state distribution with personal rule. That matches Maxx\u2019s loyalty appointments, immortality decree and president-funded gifts.'},
+'Carter 1':{img:'carter-1.jpg',fig:'Donald Trump',figImg:'donald-trump.jpg',x:5,y:4,
+a:'Few bills, heavy on border nationalism and grievance. The Great Wall (#31) is "the best wall," keeps out "the illegals," and is paid for by a private company, Gigger Inc.: a hard border with private financing, the clearest right-economic signal in the data. He also declared himself not Hitler (#32), made Ethan Juniors the national animal under penalty of death (#29), renamed a voice channel to indict a rival (#30) and solicited victim statements against Varela (#33). He repealed Maxx\u2019s speech rule (#28).',
+f:'Trump\u2019s signature pledge was a border wall he called the best, aimed at keeping out illegal immigrants, and he is known for rebutting comparisons before they are made. Both pair border nationalism with personal feuds and bold branding.'},
+'Aubrey':{img:'aubrey.jpg',fig:'Henry VIII',figImg:'henry-viii.jpg',x:0,y:8,
+a:'Every enforcement bill serves the president\u2019s personal comfort. Pickles are banned and eaters "beaten" (#37); annoying Mrs. President is "first degree Anoence," punished by muting or taping (#39); hair is policed (#40); a named person is sentenced to be nuked and shot (#41); and a spanking awaits sexist jokes (#36). Even the mild bills assign people to her service (#35) or pick a mascot (#38). Nothing touches the economy, so she sits at center on that axis and extreme on the social one.',
+f:'Henry VIII was an absolute monarch whose displeasure decided law: executions, marriages and the Church all bent to his will, with few economic principles to speak of. Aubrey\u2019s punishments are comic; Henry\u2019s were not.'},
+'Ethan 1':{img:'ethan-1.jpg',fig:'Theodore Roosevelt',figImg:'theodore-roosevelt.jpg',x:1,y:5,
+a:'Protection with a paternal streak. The Seagull Accountability Act (#42) punishes food theft, defending property; Anti-Clanker (#44) restricts AI to protect jobs; Grass Touchin\u2019 (#45) orders exercise "for your health." Enforcement is peer review and manual reporting rather than raw violence, though he did pass a firing squad for leaving possessions at others\u2019 houses (#50) and short-lived speech rules (#46, #47, undone by #48, #49). His repeal of the pickle ban (#43), citing the freedom to eat what you like, is his libertarian note.',
+f:'Roosevelt preached the "strenuous life," which is Grass Touchin\u2019 almost word for word (#45), regulated markets for the public good, and believed government should nudge citizens toward better habits and national strength.'},
+'Spencer':{img:'spencer.jpg',fig:'Otto von Bismarck',figImg:'otto-von-bismarck.jpg',x:0,y:3,
+a:'Spencer built institutions and then conscripted into them. The Bill Limiting Act (#51) caps presidents at two bills a week, a check on his own office. But the Cabbage Ball Draft (#52) conscripts members and revokes apple juice licenses from dodgers, the Lurker Removal Act (#55) sends inactive members to "reservations" on a "trail of tears," and the Pickle Protection Act (#54) rewards pickle eaters with "PI Class citizenship," a legal caste. He also created a historian role (#53) and a forced-speech rule (#56).',
+f:'Bismarck was a conservative state-builder who used conscription, built institutions (including early social insurance) and purged groups he saw as threats, yet worked inside constitutional structures. Spencer likewise limits the office with one hand and drafts members with the other.'},
+'Mackenzie':{img:'mackenzie.jpg',fig:'Mahatma Gandhi',figImg:'mahatma-gandhi.jpg',x:-3,y:-2,
+a:'The lightest hand of any president. She ended Spencer\u2019s mandatory "poopy butt" ending (#57), then offered compensation to anyone inconvenienced, starting with a formal apology from Spencer (#58): restitution instead of punishment. Her one automatic rule is the Blood Tax (#59) and her Account Safety Awareness Act (#60) only warns citizens about scams. With four bills, this is the least certain placement.',
+f:'Gandhi favored reconciliation over retribution and nonviolent resolution. The comparison is loose, since he led a movement and she was a one-month caretaker, but the instinct to end a conflict ("War is over") rather than extend it carries over.'},
+'Corey 2':{img:'corey-2.jpg',fig:'Bernie Sanders',figImg:'bernie-sanders.jpg',x:-4,y:-1,
+a:'The numbers define this term: 28 bills, 11 automatic speech rules (messages must contain a blood drop, start or end with "!", avoid commas) and 12 manual bills, eleven of which repeal those rules one for one. Every restriction was temporary, and he apologized for the annoying one (#69). The Warning Warrant (#62) sends decisions to a poll, and the Blood Repo Bill (#61) takes a person\u2019s blood so "the proceeds will be divvied up amongst BurrICold for all to share," collective ownership played for laughs. Three "skips" (#75, #79, #82) and a Jeopardy night (#88) show it was as much game as governance.',
+f:'Sanders champions shared ownership and more direct public participation, matching the Blood Repo and the polls. The pairing is about economics and process, not temperament.'},
+'Ethan 2':{img:'ethan-2.jpg',fig:'Joseph Stalin',figImg:'joseph-stalin.jpg',x:1,y:6,
+a:'Ethan 1\u2019s paternalism with the gore turned up: lurkers "filleted" (#89), every 5th brother executed by herbal poisoning (#90), Gligers "washed away forever" with lurkers "soon after" (#92), and anyone who speaks Verity\u2019s name rolled into a sphere to bounce for eternity (#94). These are purges of groups and the erasure of a name. Counterweights: the Archipelago Obligation Act lets the majority drop a game (#91) and the Follie Larpa Peace Act (#93) ends a feud by treaty. No economic bills, so he stays centered.',
+f:'Stalin purged named categories of people and erased banned names from the record, the pattern of #92 and #94. This is a comparison of method only: Stalin\u2019s command economy has no counterpart in Ethan\u2019s bills, which is why Ethan sits at center on economics.'},
+'Maxx 2':{img:'maxx-2.jpg',fig:'Lee Kuan Yew',figImg:'lee-kuan-yew.jpg',x:0,y:5,
+a:'Five declarative bills with a pattern of paternal boundary-setting. The Strict Ball Outlaw (#98) bans a topic of speech and threatens expulsion to the "Penis Explosion Chamber"; the Enphoso Report Mandate (#99) asks citizens to report border "lookalikes," a see-something-say-something system; GRAPESNAKE (#96) promises every household a state-supplied pet, but only under conditions; and October 2nd (#97) enforces enthusiasm through the disapproval of the "clergy."',
+f:'Lee Kuan Yew built Singapore on strict conduct rules (the chewing-gum ban is the famous one), conditional public benefits such as housing, and a state that asks citizens to meet standards. GRAPESNAKE is a benefit with strings, and the ball ban is a gum ban.'},
+'Carter 2':{img:'carter-2.jpg',fig:'Caligula',figImg:'caligula.jpg',x:-1,y:7,
+a:'The cult of personality arrives. He reinstated the Church of Carter with himself as pope (#111), made his birthday a holy day of obligation punishable by death (#113) and ordered a firing squad for Marley Bordelon (#114). He used the pardon (#103), assigned Spencer as lawyer on pain of failure (#106) and put Varela on trial (#116). Populist generosity sits beside it: a suggestion box (#100), a pool party (#101) and a day off for every citizen for GTA 6 (#115), which pulls him slightly left. He also repealed Spencer\u2019s bill cap (#105).',
+f:'Caligula is reported to have claimed divinity, executed on a whim and mixed absolute power with bread-and-circuses generosity. Carter\u2019s papacy, holy day and GTA 6 holiday echo all three.'},
+'Christian':{img:'christian.jpg',fig:'Ronald Reagan',figImg:'ronald-reagan.jpg',x:2,y:2,
+a:'Christian ruled by ceremony: Thanksgiving gratitude (#119), a day of mourning for a lost Fortnite token (#125), a group-photo edict that "heavily encourages" rather than orders (#120, #128) and a Christmas event (#123). Enforcement is mild: a handshake or salute for the president (#121) and a rerun of the lurker removal (#126). The $20 bounty on Tim Sweeney (#127) is his one economic move, a private incentive rather than a treasury program.',
+f:'Reagan governed by folksy proclamation and patriotic ceremony, favored private incentives over programs, and kept enforcement light. Both lead more by tone than by statute.'}
 };
-const TYPE={DECLARATIVE:{k:'decl',n:'Declarative',c:'#d4a72c'},MANUAL:{k:'manu',n:'Manual',c:'#c2303a'},AUTOMATIC:{k:'auto',n:'Automatic',c:'#3f7fd1'}};
+const TYPE={DECLARATIVE:{k:'decl',n:'Declarative',c:'var(--decl)'},MANUAL:{k:'manu',n:'Manual',c:'var(--manu)'},AUTOMATIC:{k:'auto',n:'Automatic',c:'var(--auto)'}};
+const REP={k:'rep',n:'Repeal',c:'var(--rep)'};
+const typeOf=b=>(b.repealedByBillId||b.massRepealBill)?REP:TYPE[b.scope];   // repeal bills are their own class
 
 const $=s=>document.querySelector(s);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const fmt=s=>new Date(s).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
 const dlg=$('#dlg'),dc=$('#dc');
-let terms=[],byId={},io;
+let terms=[],byId={},io,mob=matchMedia('(max-width:600px)');
 
 function photo(src,label,cls){
   const d=el('span','ph '+(cls||''));
@@ -145,6 +193,7 @@ function photo(src,label,cls){
   return d;
 }
 const stat=(n,l)=>{const d=el('div');d.append(el('b',0,n),el('span',0,l));return d};
+if(CONFIG.flagImage)$('#hero').style.background=`url(${CONFIG.flagImage}) center/cover`;
 
 fetch(CONFIG.dataUrl).then(r=>r.json()).then(data=>{
   Object.values(data.presidencies).forEach(p=>p.terms.forEach((t,i)=>{
@@ -153,86 +202,93 @@ fetch(CONFIG.dataUrl).then(r=>r.json()).then(data=>{
   }));
   terms.sort((a,b)=>a.t.startDate.localeCompare(b.t.startDate));
   data.bills.forEach(b=>byId[b.id]=b);
-  $('#sub').textContent=`${terms.length} presidencies. ${data.bills.length} bills. Scroll through the record, tap any portrait or dot to open its file.`;
+  $('#sub').textContent=`${terms.length} presidencies and ${data.bills.length} bills. Tap a portrait for the dossier, or any bill to read it.`;
   build();buildCompass();
-  let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;build()}});
-}).catch(e=>{$('#sub').textContent='Could not load '+CONFIG.dataUrl+'. Run a local server or check the file path. ('+e.message+')'});
+  mob.addEventListener('change',build);
+}).catch(e=>{$('#sub').textContent='Could not load '+CONFIG.dataUrl+'. Run a local server or check the path. ('+e.message+')'});
 
 function build(){
   const tl=$('#tl');tl.textContent='';
-  const W=tl.clientWidth,xs=[W<600?.2*W:.22*W,W<600?.8*W:.78*W],R=W<600?48:60;
-  let y=90;const pts=terms.map((t,i)=>{const p={x:xs[i%2],y};y+=CONFIG.minSegment+t.bills.length*CONFIG.pxPerBill;return p});
-  const end={x:xs[terms.length%2],y:y+10},H=end.y+130;pts.push(end);
-  tl.style.height=H+'px';
-  const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
-  svg.setAttribute('width',W);svg.setAttribute('height',H);tl.append(svg);
-  const segs=terms.map((t,i)=>{const s=document.createElementNS(NS,'path');s.setAttribute('d',`M${pts[i].x} ${pts[i].y}L${pts[i+1].x} ${pts[i+1].y}`);s.setAttribute('class','seg');svg.append(s);return s});
-  const reveal=e=>{if(CONFIG.animate){e.classList.add('rv');io.observe(e)}};
-  io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
-  terms.forEach((t,i)=>{
-    const n=el('button','node');n.style.cssText=`left:${pts[i].x}px;top:${pts[i].y}px`;
-    n.setAttribute('aria-label','Open dossier for '+t.label);
-    const cap=el('span','cap',t.label);cap.append(el('small',0,fmt(t.t.startDate)));
-    n.append(photo(t.pf.img&&IMG+t.pf.img,t.label),cap);n.onclick=()=>openTerm(t);tl.append(n);reveal(n);
-    const L=segs[i].getTotalLength(),N=t.bills.length;
+  io&&io.disconnect();
+  io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+  const rv=(e,i)=>{if(CONFIG.animate){e.classList.add('rv');e.style.transitionDelay=(i%6)*40+'ms';io.observe(e)}};
+  const m=mob.matches;
+  terms.forEach(t=>{
+    const n=t.bills.length,cols=Math.min(m?2:3,Math.max(1,Math.ceil(n/(m?8:9)))),rows=Math.max(1,Math.ceil(n/cols));
+    const nd=el('button','node');nd.setAttribute('aria-label','Open dossier for '+t.label);
+    const tx=el('span');tx.append(el('b',0,t.label),el('small',0,fmt(t.t.startDate)+' to '+(t.t.endDate?fmt(t.t.endDate):fmt(CONFIG.scheduledEnd))),el('small',0,n+' bills'));
+    nd.append(photo(t.pf.img&&IMG+t.pf.img,t.label),tx);nd.onclick=()=>showTerm(t);tl.append(nd);rv(nd,0);
+    const bl=el('div','bills');bl.style.cssText=`--rows:${rows};--cols:${cols};height:${Math.max(CONFIG.segment,rows*(m?32:36))}px`;
     t.bills.forEach((b,k)=>{
-      const s=R+(L-2*R)*(k+.5)/N,q=segs[i].getPointAtLength(s),ty=TYPE[b.scope];
-      const d=el('button','dot '+ty.k+(b.repealed?' rep':''));d.style.cssText=`left:${q.x}px;top:${q.y}px`;
-      d.title=`#${b.globalBillNumber} ${b.name}`;d.setAttribute('aria-label',`Bill ${b.globalBillNumber}: ${b.name}`);
-      d.onclick=()=>openBill(b,t);tl.append(d);reveal(d);
+      const ty=typeOf(b),c=el('button',`chip ${ty.k}${b.repealed?' rp':''}${k<rows?' c0':''}`);
+      c.append(el('span','t',ty.n),el('span','n',`#${b.globalBillNumber} ${b.name}`));
+      c.setAttribute('aria-label',`${ty.n} bill ${b.globalBillNumber}: ${b.name}`);c.title=`#${b.globalBillNumber} ${b.name}`;
+      c.onclick=()=>showBill(b,t);bl.append(c);rv(c,k);
     });
+    tl.append(bl);
   });
-  const e=el('div','end');e.style.cssText=`left:${end.x}px;top:${end.y}px`;
-  const s=el('div','seal',CONFIG.endLabel);e.append(s,el('span','cap','Presidential system retired'));tl.append(e);reveal(e);
+  const e=el('div','end');e.innerHTML='<svg viewBox="-52 -52 104 104"><use href="#emb"/></svg>';e.append(el('span',0,CONFIG.endLabel));tl.append(e);rv(e,0);
 }
 
-function open(t,html){dc.textContent='';dc.append(...html);dlg.style.setProperty('--c',t||'');dlg.showModal();dlg.scrollTop=0}
-function head(title,sub,c){const h=el('div','dh');h.style.setProperty('--c',c||'var(--gold)');h.append(el('h3',0,title),el('p',0,sub));return h}
-function openTerm(t){
-  const end=t.t.endDate||CONFIG.scheduledEnd,days=Math.max(1,Math.round((new Date(end)-new Date(t.t.startDate))/864e5));
-  const cnt={DECLARATIVE:0,MANUAL:0,AUTOMATIC:0};t.bills.forEach(b=>cnt[b.scope]++);
-  const rep=t.bills.filter(b=>b.repealed).length,n=t.bills.length;
+function show(c,html){dc.textContent='';dc.append(...html);dlg.style.setProperty('--c',c||'');dlg.showModal();dlg.scrollTop=0}
+function head(title,sub,c){const h=el('div','dh');if(c)h.style.setProperty('--c',c);h.append(el('h3',0,title),el('p',0,sub));return h}
+function showTerm(t){
+  const end=t.t.endDate||CONFIG.scheduledEnd,days=Math.max(1,Math.round((new Date(end)-new Date(t.t.startDate))/864e5)),n=t.bills.length;
+  const cnt={},rp=t.bills.filter(b=>b.repealed).length;
+  t.bills.forEach(b=>{const k=typeOf(b);(cnt[k.k]=cnt[k.k]||{ty:k,v:0}).v++});
   const b=el('div','db'),pair=el('div','pair'),f1=el('figure'),f2=el('figure');
   f1.append(photo(t.pf.img&&IMG+t.pf.img,t.label),el('figcaption',0,t.p.firstName+' '+t.p.lastName));
   f2.append(photo(t.pf.figImg&&FIG+t.pf.figImg,t.pf.fig||'?'),el('figcaption',0,'Compared to '+(t.pf.fig||'TBD')));
   pair.append(f1,f2);
   const facts=el('div','facts');
-  facts.append(stat(n,'bills'),stat(days,'days in office'),stat((n/days*7).toFixed(1),'bills per week'),stat(n?Math.round(rep/n*100)+'%':'0%','repealed'));
+  facts.append(stat(n,'bills'),stat(days,'days'),stat((n/days*7).toFixed(1),'bills per week'),stat(n?Math.round(rp/n*100)+'%':'0%','later repealed'));
   const split=el('div','split');
-  Object.entries(cnt).forEach(([k,v])=>{if(v){const s=el('i');s.style.cssText=`flex:${v};background:${TYPE[k].c}`;s.title=TYPE[k].n+': '+v;split.append(s)}});
-  b.append(pair,facts,split,el('small',0,`${cnt.DECLARATIVE} declarative, ${cnt.MANUAL} manual, ${cnt.AUTOMATIC} automatic`));
-  if(t.pf.why){const h=el('p',0,'');h.append(el('b',0,'Compass reading: '),document.createTextNode(`(${t.pf.x>0?'+':''}${t.pf.x}, ${t.pf.y>0?'+':''}${t.pf.y}). ${t.pf.why}`));h.style.marginTop='14px';b.append(h)}
-  open('',[head(t.label,`${fmt(t.t.startDate)} to ${t.t.endDate?fmt(t.t.endDate):fmt(CONFIG.scheduledEnd)+' (scheduled)'}`),b]);
+  Object.values(cnt).forEach(o=>{const s=el('i');s.style.cssText=`flex:${o.v};background:${o.ty.c}`;s.title=o.ty.n+': '+o.v;split.append(s)});
+  b.append(pair,facts,split,el('small',0,Object.values(cnt).map(o=>o.v+' '+o.ty.n.toLowerCase()).join(', ')));
+  if(t.pf.a){
+    b.append(el('h4',0,'Compass reading: '+(t.pf.x>0?'+':'')+t.pf.x+' economic, '+(t.pf.y>0?'+':'')+t.pf.y+' social'),el('p',0,t.pf.a));
+    b.append(el('h4',0,'Why '+t.pf.fig),el('p',0,t.pf.f));
+  }
+  show('',[head(t.label,`${fmt(t.t.startDate)} to ${t.t.endDate?fmt(t.t.endDate):fmt(CONFIG.scheduledEnd)+' (scheduled)'}`),b]);
 }
-function openBill(b,t){
-  const ty=TYPE[b.scope],body=el('div','db'),tag=el('span','tag',ty.n);tag.style.setProperty('--c',ty.c);
-  body.append(tag,el('p','bill',b.description));
-  if(b.automaticRule){body.append(el('p',0,'Rule: '+b.automaticRule.toLowerCase().replace(/_/g,' ')+(b.ruleParameter?' "'+b.ruleParameter+'"':'')))}
-  const r=b.repealBillId||b.repealedByBillId;
-  if(b.repealed)body.append(el('p',0,'Repealed'+(r&&byId[r]?' by Bill #'+byId[r].globalBillNumber+', '+byId[r].name:'')+'.'));
-  open(ty.c,[head(`#${b.globalBillNumber} ${b.name}`,`${t.label}, passed ${fmt(b.passedDate)}`,ty.c),body]);
+function showBill(b,t){
+  const ty=typeOf(b),body=el('div','db'),tg=el('span','tag',ty.n);tg.style.setProperty('--c',ty.c);
+  body.append(tg);
+  if(b.repealed){const r=el('span','tag','Repealed');r.style.setProperty('--c','#9aa0b3');body.append(r)}
+  body.append(el('p','pre',b.description));
+  const ln=(l,o)=>o&&body.append(el('p',0,`${l} #${o.globalBillNumber}, ${o.name}.`));
+  if(ty===REP)ln('Repeals',byId[b.repealedByBillId]);
+  if(b.repealed)ln('Repealed by',byId[b.repealBillId]);
+  if(b.automaticRule)body.append(el('p',0,'Rule: '+b.automaticRule.toLowerCase().replace(/_/g,' ')+(b.ruleParameter?' "'+b.ruleParameter+'"':'')));
+  show(ty.c,[head(`#${b.globalBillNumber} ${b.name}`,`${t.label}, passed ${fmt(b.passedDate)}`,ty.c),body]);
 }
 
 function buildCompass(){
-  const NS='http://www.w3.org/2000/svg',s=$('#cmp'),k=$('#key'),sc=20,o=220;
-  const q=(x,y,c)=>{const r=document.createElementNS(NS,'rect');r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',200);r.setAttribute('height',200);r.setAttribute('fill',c);s.append(r)};
-  q(20,20,'#b3202a88');q(220,20,'#2c5aa088');q(20,220,'#2e8a5a88');q(220,220,'#7a4aa088');
-  const tx=(x,y,t,a,sz)=>{const e=document.createElementNS(NS,'text');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('text-anchor',a||'middle');e.setAttribute('fill','#f3efe4');e.setAttribute('font-size',sz||11);e.setAttribute('font-family','Oswald,sans-serif');e.textContent=t;s.append(e);return e};
-  tx(220,13,'Authoritarian');tx(220,436,'Libertarian');tx(12,224,'Left','start');tx(428,224,'Right','end');
-  [[0,220,440,220],[220,0,220,440]].forEach(([a,b,c,d])=>{const l=document.createElementNS(NS,'line');[['x1',a],['y1',b],['x2',c],['y2',d],['stroke','#f3efe4'],['stroke-width',2]].forEach(([n,v])=>l.setAttribute(n,v));s.append(l)});
+  const NS='http://www.w3.org/2000/svg',s=$('#cmp'),k=$('#key'),X0=60,Y0=40,S=20,CX=X0+200,CY=Y0+200;
+  const mk=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const n in a)e.setAttribute(n,a[n]);(p||s).append(e);return e};
+  [[X0,Y0,'#b3202a'],[CX,Y0,'#2c5aa0'],[X0,CY,'#2e8a5a'],[CX,CY,'#7a4aa0']].forEach(([x,y,c])=>mk('rect',{x,y,width:200,height:200,fill:c,opacity:.55}));
+  for(let v=-10;v<=10;v++){const o=v%5?.12:.3;
+    mk('line',{x1:CX+v*S,y1:Y0,x2:CX+v*S,y2:Y0+400,stroke:'#fff','stroke-opacity':o});
+    mk('line',{x1:X0,y1:CY+v*S,x2:X0+400,y2:CY+v*S,stroke:'#fff','stroke-opacity':o});}
+  mk('line',{x1:X0,y1:CY,x2:X0+400,y2:CY,stroke:'#fff','stroke-width':2});
+  mk('line',{x1:CX,y1:Y0,x2:CX,y2:Y0+400,stroke:'#fff','stroke-width':2});
+  const tx=(x,y,t,a,z)=>{const e=mk('text',{x,y,'text-anchor':a||'middle',fill:'#d7dae4','font-size':z||11,'font-family':'Oswald,sans-serif'});e.textContent=t;return e};
+  tx(CX,26,'Authoritarian','middle',14);tx(CX,492,'Libertarian','middle',14);tx(30,CY+5,'Left','middle',14);tx(492,CY+5,'Right','middle',14);
+  [-10,-5,0,5,10].forEach(v=>{tx(CX+v*S,Y0+416,v);if(v)tx(X0-6,CY-v*S+4,v,'end')});
   terms.forEach((t,i)=>{
+    const li=el('li'),bt=el('button');bt.append(el('b',0,i+1),document.createTextNode(t.label));bt.onclick=()=>showTerm(t);li.append(bt);k.append(li);
     if(t.pf.x==null)return;
-    const g=document.createElementNS(NS,'g');g.setAttribute('class','pt');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',t.label);
-    const c=document.createElementNS(NS,'circle');[['cx',o+t.pf.x*sc],['cy',o-t.pf.y*sc],['r',9.5],['fill','#d4a72c'],['stroke','#0e1a33'],['stroke-width',1.5]].forEach(([n,v])=>c.setAttribute(n,v));g.append(c);s.append(g);
-    const T=tx(o+t.pf.x*sc,o-t.pf.y*sc+3.5,i+1,'middle',10);T.setAttribute('fill','#111');T.style.pointerEvents='none';g.append(T);
-    g.onclick=()=>openTerm(t);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openTerm(t)}};
-    const li=el('li'),bt=el('button');bt.append(el('b',0,i+1),document.createTextNode(t.label));bt.onclick=()=>openTerm(t);li.append(bt);k.append(li);
+    const g=mk('g',{class:'pt',tabindex:0,role:'button','aria-label':t.label+' on the compass'});
+    mk('circle',{cx:CX+t.pf.x*S,cy:CY-t.pf.y*S,r:9.5,fill:'#d7dae4',stroke:'#0b0b0d','stroke-width':1.5},g);
+    const T=tx(CX+t.pf.x*S,CY-t.pf.y*S+3.5,i+1,'middle',10);T.setAttribute('fill','#111');T.style.pointerEvents='none';g.append(T);
+    g.onclick=()=>showTerm(t);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showTerm(t)}};
   });
 }
 
-document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const on=c.getAttribute('aria-pressed')==='true';c.setAttribute('aria-pressed',!on);document.body.classList.toggle('h-'+c.dataset.k,on)});
+document.querySelectorAll('.chipf').forEach(c=>c.onclick=()=>{const on=c.getAttribute('aria-pressed')==='true';c.setAttribute('aria-pressed',!on);document.body.classList.toggle('h-'+c.dataset.k,on)});
 dlg.querySelector('.x').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 </script>
 </body>
 </html>
+
