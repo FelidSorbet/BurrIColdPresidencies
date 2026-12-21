@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The BurrICold Presidency</title>
+<meta name="description" content="Twelve presidencies, every bill, and where each landed on the political compass.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0e1a33;--navy2:#16264a;--paper:#f3efe4;--ink:#1b2236;--gold:#d4a72c;--red:#b3202a;--blue:#2c5aa0;--decl:#4349C0;--manu:#4CAF50;--auto:#E4E73B;--head:"Oswald","Impact",sans-serif;--body:"Libre Caslon Text",Georgia,serif;--ph:84px}
+@media(max-width:600px){:root{--ph:62px}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--navy);color:var(--paper);font:16px/1.6 var(--body);overflow-x:hidden}
+body::before{content:"";display:block;height:8px;background:repeating-linear-gradient(90deg,var(--red) 0 40px,var(--paper) 40px 80px)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hero{text-align:center;padding:64px 20px 36px}
+.hero h1{font:600 clamp(2.4rem,8vw,4.8rem)/1 var(--head);margin:.2em 0 .1em;letter-spacing:.03em;color:var(--paper);text-shadow:0 3px 0 var(--red)}
+.hero p{max-width:34em;margin:0 auto;color:#c9d3ea}
+.stars{color:var(--gold);letter-spacing:.5em;font-size:1.1rem}
+.bar{position:sticky;top:0;z-index:20;background:rgba(14,26,51,.94);backdrop-filter:blur(6px);border-bottom:2px solid var(--gold);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;padding:8px 10px}
+.chip{border:2px solid var(--c,var(--gold));background:var(--c,var(--gold));color:#111;border-radius:999px;padding:2px 14px;font:500 .9rem var(--head);letter-spacing:.04em}
+.chip[aria-pressed=false]{background:transparent;color:var(--paper);opacity:.6}
+#tl{position:relative;max-width:980px;margin:0 auto}
+#tl svg{position:absolute;inset:0;pointer-events:none}
+.seg{fill:none;stroke:var(--gold);stroke-width:3;stroke-dasharray:1 9;stroke-linecap:round}
+.node{position:absolute;translate:-50% -50%;background:none;border:0;padding:0;text-align:center;width:150px}
+.node .cap{display:block;margin-top:6px;font:500 1rem/1.15 var(--head);letter-spacing:.04em;text-shadow:0 2px 6px #000}
+.node .cap small{display:block;font:400 .72rem var(--body);color:#aeb9d4;letter-spacing:0}
+.ph{position:relative;display:block;margin:0 auto;width:var(--ph);height:var(--ph);border-radius:50%;border:4px solid var(--gold);background:var(--navy2);overflow:hidden;box-shadow:0 0 0 3px var(--navy),0 6px 16px #0008;transition:transform .2s}
+.node:hover .ph{transform:scale(1.07)}
+.ph::before{content:attr(data-i);position:absolute;inset:0;display:grid;place-items:center;font:600 1.5rem var(--head);color:var(--gold)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dot{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border:0;background:none;padding:0}
+.dot::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--c);border:2px solid var(--navy);transition:transform .15s}
+.dot:hover::after,.dot:focus-visible::after{transform:scale(1.6)}
+.dot.decl{--c:var(--decl)}.dot.manu{--c:var(--manu)}.dot.auto{--c:var(--auto)}
+.dot.rep::after{background:transparent;border:2px solid var(--c);opacity:.7}
+body.h-decl .dot.decl,body.h-manu .dot.manu,body.h-auto .dot.auto,body.h-rep .dot.rep{display:none}
+.end{position:absolute;translate:-50% -50%;text-align:center;width:220px}
+.seal{width:84px;height:84px;margin:0 auto 6px;border-radius:50%;border:4px double var(--gold);display:grid;place-items:center;font:600 .85rem/1.1 var(--head);color:var(--gold);background:var(--navy2)}
+.rv{opacity:0;transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1}
+.node.rv{transform:translateY(18px)}.node.rv.in{transform:none}
+.dot.rv{transition-duration:.5s}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none!important;transition:none}html{scroll-behavior:auto}}
+.sect{max-width:760px;margin:0 auto;padding:70px 18px 80px;text-align:center}
+.sect h2{font:600 2rem var(--head);letter-spacing:.04em;margin:0 0 .3em}
+#cmp{width:100%;max-width:520px;height:auto;margin:16px auto;display:block}
+#cmp .pt{cursor:pointer}
+#cmp .pt:hover circle{stroke:#fff;stroke-width:2}
+.key{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 12px;text-align:left}
+.key button{background:none;border:0;padding:3px 0;text-align:left;width:100%}
+.key b{display:inline-block;width:1.7em;height:1.7em;line-height:1.7em;text-align:center;border-radius:50%;background:var(--gold);color:#111;font:600 .8rem var(--head);margin-right:.5em}
+footer{text-align:center;padding:26px;color:#8f9cbd;font-size:.85rem;border-top:2px solid var(--gold)}
+dialog{width:min(640px,calc(100vw - 16px));max-height:90vh;padding:0;border:0;border-radius:6px;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px #000c;overflow:auto}
+dialog::backdrop{background:#050a16d9}
+dialog[open]{animation:pop .22s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}}
+@media(max-width:600px){dialog{margin:auto auto 0;border-radius:14px 14px 0 0}}
+.dh{background:var(--navy);color:var(--paper);padding:14px 52px 12px 18px;border-bottom:5px solid var(--c,var(--gold))}
+.dh h3{margin:0;font:600 1.6rem/1.15 var(--head);letter-spacing:.03em}
+.dh p{margin:0;font-size:.8rem;color:#b9c4e0}
+.x{position:absolute;top:8px;right:10px;width:40px;height:40px;border:0;border-radius:50%;background:#ffffff22;color:#fff;font-size:1.4rem;line-height:1}
+.db{padding:16px 18px 22px}
+.pair{display:flex;gap:16px;justify-content:center;margin-bottom:14px}
+.pair figure{margin:0;text-align:center;font-size:.8rem;width:130px}
+.pair .ph{--ph:110px;border-color:var(--navy)}
+.pair .ph::before{color:var(--navy)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin:12px 0}
+.facts div{background:#e4ddc9;padding:6px 8px;border-radius:4px;text-align:center}
+.facts b{display:block;font:600 1.5rem/1.1 var(--head)}
+.facts span{font-size:.75rem}
+.split{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:6px 0 2px}
+.tag{display:inline-block;background:var(--c);color:#111;padding:0 10px;border-radius:3px;font:500 .85rem var(--head);letter-spacing:.05em}
+.bill{margin:0 0 .6em;white-space:pre-line}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="stars">★ ★ ★ ★ ★</div>
+  <h1>The BurrICold Presidency</h1>
+  <p id="sub">Loading the record…</p>
+</header>
+<div class="bar" role="group" aria-label="Filter bills">
+  <button class="chip" style="--c:var(--decl)" data-k="decl" aria-pressed="true">Declarative</button>
+  <button class="chip" style="--c:var(--manu)" data-k="manu" aria-pressed="true">Manual</button>
+  <button class="chip" style="--c:var(--auto)" data-k="auto" aria-pressed="true">Automatic</button>
+  <button class="chip" style="--c:#8a93ab" data-k="rep" aria-pressed="true">Repealed</button>
+</div>
+<main>
+  <div id="tl"></div>
+  <section class="sect" id="compass">
+    <div class="stars">★ ★ ★</div>
+    <h2>The Political Compass</h2>
+    <p>Where each presidency landed, judged only on the bills it passed. Tap a number to open that dossier.</p>
+    <svg id="cmp" viewBox="0 0 440 440" role="img" aria-label="Political compass with twelve presidencies"></svg>
+    <ul class="key" id="key"></ul>
+  </section>
+</main>
+<footer>The presidential era ends December 2026. Congress is next.</footer>
+<dialog id="dlg" aria-label="Dossier"><button class="x" aria-label="Close">×</button><div id="dc"></div></dialog>
+
+<script>
+/* ===== CONFIG: tweak these ===== */
+const CONFIG={
+  dataUrl:'presidencies.json',     // path to your data file
+  scheduledEnd:'2026-12-24',       // end date for whoever is still in office
+  minSegment:180,                  // shortest stretch between presidents (px)
+  pxPerBill:32,                    // extra length per bill (px)
+  endLabel:'Congress',             // text on the final seal
+  animate:true                     // false = no fade-ins
+};
+/* ===== PROFILES: key = "First name" or "First name N" for two-termers ===== */
+const IMG='img/presidents/',FIG='img/figures/';
+const PROFILE={
+'Corey 1':{img:'corey-1.jpg',fig:'Andrew Jackson',figImg:'andrew-jackson.jpg',x:5,y:5,why:'Legalized slavery and listed named people for sale, pushed "peak nationalism," and made meth the only legal drug. Jackson was a slaveholding nationalist populist.'},
+'Maxx 1':{img:'maxx-1.jpg',fig:'Muammar Gaddafi',figImg:'muammar-gaddafi.jpg',x:-2,y:4,why:'Declared the president immortal, appointed a personal bodyguard and a first lady, and promised state-funded gifts. A strongman with a taste for spectacle.'},
+'Carter 1':{img:'carter-1.jpg',fig:'Donald Trump',figImg:'donald-trump.jpg',x:5,y:4,why:'Built "the best wall" to keep out "illegals," paid for by a private contractor, then declared himself not Hitler.'},
+'Aubrey':{img:'aubrey.jpg',fig:'Henry VIII',figImg:'henry-viii.jpg',x:0,y:8,why:'Beatings over pickles, mouth-taping for being annoying, a buzz cut ban, and an execution decree. Rule by personal whim, with no economic content.'},
+'Ethan 1':{img:'ethan-1.jpg',fig:'Theodore Roosevelt',figImg:'theodore-roosevelt.jpg',x:1,y:5,why:'Protected property from seagulls, protected jobs from AI, and ordered citizens to touch grass or do pushups. Roosevelt preached the strenuous life.'},
+'Spencer':{img:'spencer.jpg',fig:'Otto von Bismarck',figImg:'otto-von-bismarck.jpg',x:0,y:3,why:'Drafted a cabbage ball team, purged lurkers, and created a citizenship caste, yet capped presidential output. A conservative state-builder.'},
+'Mackenzie':{img:'mackenzie.jpg',fig:'Mahatma Gandhi',figImg:'mahatma-gandhi.jpg',x:-3,y:-2,why:'Ended a speech mandate ("War is over") and offered restitution instead of punishment. Only four bills, so confidence is low.'},
+'Corey 2':{img:'corey-2.jpg',fig:'Bernie Sanders',figImg:'bernie-sanders.jpg',x:-4,y:-1,why:'Passed 28 bills, repealed 11 of them, put policy to polls, and apologized publicly. Proceeds of the Blood Repo were shared by all.'},
+'Ethan 2':{img:'ethan-2.jpg',fig:'Joseph Stalin',figImg:'joseph-stalin.jpg',x:1,y:6,why:'Filleted lurkers, executed "5th brothers," erased Gligers, and banned a name. The comparison is style only; Stalin\u2019s economics were far more left.'},
+'Maxx 2':{img:'maxx-2.jpg',fig:'Lee Kuan Yew',figImg:'lee-kuan-yew.jpg',x:0,y:5,why:'Banned certain speech, set an informant mandate, and promised pets only to households that meet standards. Strict and paternalist.'},
+'Carter 2':{img:'carter-2.jpg',fig:'Caligula',figImg:'caligula.jpg',x:-1,y:7,why:'Named himself pope, made a holy day punishable by death, ordered a firing squad, and gave everyone the day off for GTA 6. Bread and circuses.'},
+'Christian':{img:'christian.jpg',fig:'Ronald Reagan',figImg:'ronald-reagan.jpg',x:2,y:2,why:'Folksy proclamations, group photos, a day of mourning, and a $20 private bounty. Ceremonial, with little enforcement.'}
+};
+const TYPE={DECLARATIVE:{k:'decl',n:'Declarative',c:'#d4a72c'},MANUAL:{k:'manu',n:'Manual',c:'#c2303a'},AUTOMATIC:{k:'auto',n:'Automatic',c:'#3f7fd1'}};
+
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const fmt=s=>new Date(s).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const dlg=$('#dlg'),dc=$('#dc');
+let terms=[],byId={},io;
+
+function photo(src,label,cls){
+  const d=el('span','ph '+(cls||''));
+  d.dataset.i=label.replace(/\d/g,'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2);
+  if(src){const i=new Image();i.alt=label;i.onload=()=>d.append(i);i.src=src}
+  return d;
+}
+const stat=(n,l)=>{const d=el('div');d.append(el('b',0,n),el('span',0,l));return d};
+
+fetch(CONFIG.dataUrl).then(r=>r.json()).then(data=>{
+  Object.values(data.presidencies).forEach(p=>p.terms.forEach((t,i)=>{
+    const label=p.firstName+(p.terms.length>1?' '+(i+1):'');
+    terms.push({p,t,label,pf:PROFILE[label]||{},bills:data.bills.filter(b=>b.presidentUserId===p.userId&&b.termIndex===i)});
+  }));
+  terms.sort((a,b)=>a.t.startDate.localeCompare(b.t.startDate));
+  data.bills.forEach(b=>byId[b.id]=b);
+  $('#sub').textContent=`${terms.length} presidencies. ${data.bills.length} bills. Scroll through the record, tap any portrait or dot to open its file.`;
+  build();buildCompass();
+  let w=innerWidth;addEventListener('resize',()=>{if(innerWidth!==w){w=innerWidth;build()}});
+}).catch(e=>{$('#sub').textContent='Could not load '+CONFIG.dataUrl+'. Run a local server or check the file path. ('+e.message+')'});
+
+function build(){
+  const tl=$('#tl');tl.textContent='';
+  const W=tl.clientWidth,xs=[W<600?.2*W:.22*W,W<600?.8*W:.78*W],R=W<600?48:60;
+  let y=90;const pts=terms.map((t,i)=>{const p={x:xs[i%2],y};y+=CONFIG.minSegment+t.bills.length*CONFIG.pxPerBill;return p});
+  const end={x:xs[terms.length%2],y:y+10},H=end.y+130;pts.push(end);
+  tl.style.height=H+'px';
+  const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('width',W);svg.setAttribute('height',H);tl.append(svg);
+  const segs=terms.map((t,i)=>{const s=document.createElementNS(NS,'path');s.setAttribute('d',`M${pts[i].x} ${pts[i].y}L${pts[i+1].x} ${pts[i+1].y}`);s.setAttribute('class','seg');svg.append(s);return s});
+  const reveal=e=>{if(CONFIG.animate){e.classList.add('rv');io.observe(e)}};
+  io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+  terms.forEach((t,i)=>{
+    const n=el('button','node');n.style.cssText=`left:${pts[i].x}px;top:${pts[i].y}px`;
+    n.setAttribute('aria-label','Open dossier for '+t.label);
+    const cap=el('span','cap',t.label);cap.append(el('small',0,fmt(t.t.startDate)));
+    n.append(photo(t.pf.img&&IMG+t.pf.img,t.label),cap);n.onclick=()=>openTerm(t);tl.append(n);reveal(n);
+    const L=segs[i].getTotalLength(),N=t.bills.length;
+    t.bills.forEach((b,k)=>{
+      const s=R+(L-2*R)*(k+.5)/N,q=segs[i].getPointAtLength(s),ty=TYPE[b.scope];
+      const d=el('button','dot '+ty.k+(b.repealed?' rep':''));d.style.cssText=`left:${q.x}px;top:${q.y}px`;
+      d.title=`#${b.globalBillNumber} ${b.name}`;d.setAttribute('aria-label',`Bill ${b.globalBillNumber}: ${b.name}`);
+      d.onclick=()=>openBill(b,t);tl.append(d);reveal(d);
+    });
+  });
+  const e=el('div','end');e.style.cssText=`left:${end.x}px;top:${end.y}px`;
+  const s=el('div','seal',CONFIG.endLabel);e.append(s,el('span','cap','Presidential system retired'));tl.append(e);reveal(e);
+}
+
+function open(t,html){dc.textContent='';dc.append(...html);dlg.style.setProperty('--c',t||'');dlg.showModal();dlg.scrollTop=0}
+function head(title,sub,c){const h=el('div','dh');h.style.setProperty('--c',c||'var(--gold)');h.append(el('h3',0,title),el('p',0,sub));return h}
+function openTerm(t){
+  const end=t.t.endDate||CONFIG.scheduledEnd,days=Math.max(1,Math.round((new Date(end)-new Date(t.t.startDate))/864e5));
+  const cnt={DECLARATIVE:0,MANUAL:0,AUTOMATIC:0};t.bills.forEach(b=>cnt[b.scope]++);
+  const rep=t.bills.filter(b=>b.repealed).length,n=t.bills.length;
+  const b=el('div','db'),pair=el('div','pair'),f1=el('figure'),f2=el('figure');
+  f1.append(photo(t.pf.img&&IMG+t.pf.img,t.label),el('figcaption',0,t.p.firstName+' '+t.p.lastName));
+  f2.append(photo(t.pf.figImg&&FIG+t.pf.figImg,t.pf.fig||'?'),el('figcaption',0,'Compared to '+(t.pf.fig||'TBD')));
+  pair.append(f1,f2);
+  const facts=el('div','facts');
+  facts.append(stat(n,'bills'),stat(days,'days in office'),stat((n/days*7).toFixed(1),'bills per week'),stat(n?Math.round(rep/n*100)+'%':'0%','repealed'));
+  const split=el('div','split');
+  Object.entries(cnt).forEach(([k,v])=>{if(v){const s=el('i');s.style.cssText=`flex:${v};background:${TYPE[k].c}`;s.title=TYPE[k].n+': '+v;split.append(s)}});
+  b.append(pair,facts,split,el('small',0,`${cnt.DECLARATIVE} declarative, ${cnt.MANUAL} manual, ${cnt.AUTOMATIC} automatic`));
+  if(t.pf.why){const h=el('p',0,'');h.append(el('b',0,'Compass reading: '),document.createTextNode(`(${t.pf.x>0?'+':''}${t.pf.x}, ${t.pf.y>0?'+':''}${t.pf.y}). ${t.pf.why}`));h.style.marginTop='14px';b.append(h)}
+  open('',[head(t.label,`${fmt(t.t.startDate)} to ${t.t.endDate?fmt(t.t.endDate):fmt(CONFIG.scheduledEnd)+' (scheduled)'}`),b]);
+}
+function openBill(b,t){
+  const ty=TYPE[b.scope],body=el('div','db'),tag=el('span','tag',ty.n);tag.style.setProperty('--c',ty.c);
+  body.append(tag,el('p','bill',b.description));
+  if(b.automaticRule){body.append(el('p',0,'Rule: '+b.automaticRule.toLowerCase().replace(/_/g,' ')+(b.ruleParameter?' "'+b.ruleParameter+'"':'')))}
+  const r=b.repealBillId||b.repealedByBillId;
+  if(b.repealed)body.append(el('p',0,'Repealed'+(r&&byId[r]?' by Bill #'+byId[r].globalBillNumber+', '+byId[r].name:'')+'.'));
+  open(ty.c,[head(`#${b.globalBillNumber} ${b.name}`,`${t.label}, passed ${fmt(b.passedDate)}`,ty.c),body]);
+}
+
+function buildCompass(){
+  const NS='http://www.w3.org/2000/svg',s=$('#cmp'),k=$('#key'),sc=20,o=220;
+  const q=(x,y,c)=>{const r=document.createElementNS(NS,'rect');r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',200);r.setAttribute('height',200);r.setAttribute('fill',c);s.append(r)};
+  q(20,20,'#b3202a88');q(220,20,'#2c5aa088');q(20,220,'#2e8a5a88');q(220,220,'#7a4aa088');
+  const tx=(x,y,t,a,sz)=>{const e=document.createElementNS(NS,'text');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('text-anchor',a||'middle');e.setAttribute('fill','#f3efe4');e.setAttribute('font-size',sz||11);e.setAttribute('font-family','Oswald,sans-serif');e.textContent=t;s.append(e);return e};
+  tx(220,13,'Authoritarian');tx(220,436,'Libertarian');tx(12,224,'Left','start');tx(428,224,'Right','end');
+  [[0,220,440,220],[220,0,220,440]].forEach(([a,b,c,d])=>{const l=document.createElementNS(NS,'line');[['x1',a],['y1',b],['x2',c],['y2',d],['stroke','#f3efe4'],['stroke-width',2]].forEach(([n,v])=>l.setAttribute(n,v));s.append(l)});
+  terms.forEach((t,i)=>{
+    if(t.pf.x==null)return;
+    const g=document.createElementNS(NS,'g');g.setAttribute('class','pt');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',t.label);
+    const c=document.createElementNS(NS,'circle');[['cx',o+t.pf.x*sc],['cy',o-t.pf.y*sc],['r',9.5],['fill','#d4a72c'],['stroke','#0e1a33'],['stroke-width',1.5]].forEach(([n,v])=>c.setAttribute(n,v));g.append(c);s.append(g);
+    const T=tx(o+t.pf.x*sc,o-t.pf.y*sc+3.5,i+1,'middle',10);T.setAttribute('fill','#111');T.style.pointerEvents='none';g.append(T);
+    g.onclick=()=>openTerm(t);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openTerm(t)}};
+    const li=el('li'),bt=el('button');bt.append(el('b',0,i+1),document.createTextNode(t.label));bt.onclick=()=>openTerm(t);li.append(bt);k.append(li);
+  });
+}
+
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const on=c.getAttribute('aria-pressed')==='true';c.setAttribute('aria-pressed',!on);document.body.classList.toggle('h-'+c.dataset.k,on)});
+dlg.querySelector('.x').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+</script>
+</body>
+</html>
