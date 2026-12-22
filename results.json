@@ -1,0 +1,872 @@
+{
+ "mock": true,
+ "asOf": "2027-01-10",
+ "respondents": 64,
+ "standings": {
+  "Corey 1": {
+   "meanRank": 7.56,
+   "ranks": [
+    3,
+    2,
+    4,
+    4,
+    4,
+    8,
+    4,
+    4,
+    8,
+    11,
+    5,
+    7
+   ]
+  },
+  "Maxx 1": {
+   "meanRank": 8.0,
+   "ranks": [
+    3,
+    2,
+    4,
+    3,
+    3,
+    2,
+    7,
+    7,
+    7,
+    10,
+    6,
+    10
+   ]
+  },
+  "Carter 1": {
+   "meanRank": 4.86,
+   "ranks": [
+    6,
+    8,
+    9,
+    7,
+    8,
+    8,
+    6,
+    7,
+    3,
+    1,
+    1,
+    0
+   ]
+  },
+  "Aubrey": {
+   "meanRank": 7.64,
+   "ranks": [
+    1,
+    4,
+    4,
+    4,
+    7,
+    3,
+    1,
+    6,
+    13,
+    9,
+    7,
+    5
+   ]
+  },
+  "Ethan 1": {
+   "meanRank": 8.97,
+   "ranks": [
+    2,
+    4,
+    3,
+    0,
+    2,
+    3,
+    4,
+    3,
+    4,
+    6,
+    17,
+    16
+   ]
+  },
+  "Spencer": {
+   "meanRank": 6.08,
+   "ranks": [
+    5,
+    3,
+    8,
+    5,
+    9,
+    5,
+    6,
+    4,
+    11,
+    3,
+    4,
+    1
+   ]
+  },
+  "Mackenzie": {
+   "meanRank": 9.11,
+   "ranks": [
+    0,
+    2,
+    1,
+    2,
+    3,
+    3,
+    8,
+    6,
+    3,
+    7,
+    14,
+    15
+   ]
+  },
+  "Corey 2": {
+   "meanRank": 4.62,
+   "ranks": [
+    9,
+    7,
+    6,
+    15,
+    3,
+    7,
+    5,
+    8,
+    1,
+    3,
+    0,
+    0
+   ]
+  },
+  "Ethan 2": {
+   "meanRank": 8.09,
+   "ranks": [
+    6,
+    1,
+    3,
+    1,
+    1,
+    7,
+    4,
+    5,
+    7,
+    10,
+    9,
+    10
+   ]
+  },
+  "Maxx 2": {
+   "meanRank": 4.44,
+   "ranks": [
+    8,
+    11,
+    8,
+    9,
+    7,
+    4,
+    6,
+    8,
+    2,
+    0,
+    1,
+    0
+   ]
+  },
+  "Carter 2": {
+   "meanRank": 4.47,
+   "ranks": [
+    11,
+    9,
+    6,
+    6,
+    8,
+    7,
+    8,
+    5,
+    3,
+    1,
+    0,
+    0
+   ]
+  },
+  "Christian": {
+   "meanRank": 4.16,
+   "ranks": [
+    10,
+    11,
+    8,
+    8,
+    9,
+    7,
+    5,
+    1,
+    2,
+    3,
+    0,
+    0
+   ]
+  }
+ },
+ "terms": {
+  "Corey 1": {
+   "n": 62,
+   "picks": 2,
+   "bills": {
+    "1": {
+     "best": 3,
+     "worst": 3
+    },
+    "2": {
+     "best": 0,
+     "worst": 28
+    },
+    "3": {
+     "best": 3,
+     "worst": 21
+    },
+    "4": {
+     "best": 4,
+     "worst": 8
+    },
+    "5": {
+     "best": 17,
+     "worst": 0
+    },
+    "6": {
+     "best": 2,
+     "worst": 12
+    },
+    "7": {
+     "best": 0,
+     "worst": 13
+    },
+    "8": {
+     "best": 9,
+     "worst": 4
+    },
+    "9": {
+     "best": 7,
+     "worst": 2
+    },
+    "10": {
+     "best": 3,
+     "worst": 14
+    },
+    "11": {
+     "best": 39,
+     "worst": 0
+    },
+    "12": {
+     "best": 1,
+     "worst": 14
+    },
+    "13": {
+     "best": 24,
+     "worst": 1
+    },
+    "14": {
+     "best": 12,
+     "worst": 4
+    }
+   },
+   "comments": [
+    "I only remember one bill, but it was a good one.",
+    "Great first week, rough finish.",
+    "Short term, big personality.",
+    "Too many rules for my taste.",
+    "A masterclass in absurdity.",
+    "The repeals were the real legislation."
+   ]
+  },
+  "Maxx 1": {
+   "n": 62,
+   "picks": 2,
+   "bills": {
+    "15": {
+     "best": 3,
+     "worst": 8
+    },
+    "16": {
+     "best": 4,
+     "worst": 26
+    },
+    "17": {
+     "best": 27,
+     "worst": 0
+    },
+    "18": {
+     "best": 4,
+     "worst": 15
+    },
+    "19": {
+     "best": 11,
+     "worst": 3
+    },
+    "20": {
+     "best": 24,
+     "worst": 2
+    },
+    "21": {
+     "best": 5,
+     "worst": 7
+    },
+    "22": {
+     "best": 4,
+     "worst": 11
+    },
+    "23": {
+     "best": 16,
+     "worst": 2
+    },
+    "24": {
+     "best": 15,
+     "worst": 1
+    },
+    "25": {
+     "best": 2,
+     "worst": 24
+    },
+    "26": {
+     "best": 8,
+     "worst": 4
+    },
+    "27": {
+     "best": 1,
+     "worst": 21
+    }
+   },
+   "comments": [
+    "The repeals were the real legislation.",
+    "Peak BurrICold."
+   ]
+  },
+  "Carter 1": {
+   "n": 61,
+   "picks": 1,
+   "bills": {
+    "28": {
+     "best": 24,
+     "worst": 1
+    },
+    "29": {
+     "best": 7,
+     "worst": 4
+    },
+    "30": {
+     "best": 0,
+     "worst": 27
+    },
+    "31": {
+     "best": 3,
+     "worst": 7
+    },
+    "32": {
+     "best": 23,
+     "worst": 0
+    },
+    "33": {
+     "best": 1,
+     "worst": 16
+    },
+    "34": {
+     "best": 3,
+     "worst": 6
+    }
+   },
+   "comments": [
+    "A masterclass in absurdity.",
+    "I only remember one bill, but it was a good one.",
+    "Honestly underrated.",
+    "Needed more bills, honestly.",
+    "Mostly vibes, a few actual laws."
+   ]
+  },
+  "Aubrey": {
+   "n": 62,
+   "picks": 1,
+   "bills": {
+    "35": {
+     "best": 40,
+     "worst": 0
+    },
+    "36": {
+     "best": 0,
+     "worst": 4
+    },
+    "37": {
+     "best": 0,
+     "worst": 23
+    },
+    "38": {
+     "best": 9,
+     "worst": 0
+    },
+    "39": {
+     "best": 1,
+     "worst": 22
+    },
+    "40": {
+     "best": 0,
+     "worst": 13
+    },
+    "41": {
+     "best": 12,
+     "worst": 0
+    }
+   },
+   "comments": [
+    "Short term, big personality.",
+    "Would absolutely vote for this again.",
+    "Strong start, quiet middle.",
+    "A masterclass in absurdity.",
+    "Honestly underrated.",
+    "I miss the pickles."
+   ]
+  },
+  "Ethan 1": {
+   "n": 61,
+   "picks": 2,
+   "bills": {
+    "42": {
+     "best": 27,
+     "worst": 5
+    },
+    "43": {
+     "best": 2,
+     "worst": 43
+    },
+    "44": {
+     "best": 33,
+     "worst": 1
+    },
+    "45": {
+     "best": 12,
+     "worst": 5
+    },
+    "46": {
+     "best": 12,
+     "worst": 8
+    },
+    "47": {
+     "best": 21,
+     "worst": 1
+    },
+    "48": {
+     "best": 0,
+     "worst": 41
+    },
+    "49": {
+     "best": 6,
+     "worst": 7
+    },
+    "50": {
+     "best": 9,
+     "worst": 11
+    }
+   },
+   "comments": [
+    "Chaotic in the best way.",
+    "Too many rules for my taste.",
+    "Great first week, rough finish."
+   ]
+  },
+  "Spencer": {
+   "n": 60,
+   "picks": 1,
+   "bills": {
+    "51": {
+     "best": 6,
+     "worst": 4
+    },
+    "52": {
+     "best": 8,
+     "worst": 8
+    },
+    "53": {
+     "best": 5,
+     "worst": 5
+    },
+    "54": {
+     "best": 1,
+     "worst": 37
+    },
+    "55": {
+     "best": 9,
+     "worst": 4
+    },
+    "56": {
+     "best": 31,
+     "worst": 2
+    }
+   },
+   "comments": [
+    "Needed more bills, honestly.",
+    "Too many rules for my taste.",
+    "Chaotic in the best way.",
+    "A masterclass in absurdity.",
+    "I only remember one bill, but it was a good one.",
+    "Mostly vibes, a few actual laws."
+   ]
+  },
+  "Mackenzie": {
+   "n": 59,
+   "picks": 1,
+   "bills": {
+    "57": {
+     "best": 20,
+     "worst": 0
+    },
+    "58": {
+     "best": 3,
+     "worst": 14
+    },
+    "59": {
+     "best": 36,
+     "worst": 0
+    },
+    "60": {
+     "best": 0,
+     "worst": 45
+    }
+   },
+   "comments": [
+    "Too many rules for my taste.",
+    "A masterclass in absurdity."
+   ]
+  },
+  "Corey 2": {
+   "n": 59,
+   "picks": 5,
+   "bills": {
+    "61": {
+     "best": 3,
+     "worst": 16
+    },
+    "62": {
+     "best": 0,
+     "worst": 8
+    },
+    "63": {
+     "best": 5,
+     "worst": 12
+    },
+    "64": {
+     "best": 0,
+     "worst": 21
+    },
+    "65": {
+     "best": 0,
+     "worst": 47
+    },
+    "66": {
+     "best": 0,
+     "worst": 32
+    },
+    "67": {
+     "best": 26,
+     "worst": 0
+    },
+    "68": {
+     "best": 1,
+     "worst": 15
+    },
+    "69": {
+     "best": 42,
+     "worst": 0
+    },
+    "70": {
+     "best": 6,
+     "worst": 2
+    },
+    "71": {
+     "best": 1,
+     "worst": 16
+    },
+    "72": {
+     "best": 13,
+     "worst": 0
+    },
+    "73": {
+     "best": 7,
+     "worst": 5
+    },
+    "74": {
+     "best": 2,
+     "worst": 10
+    },
+    "75": {
+     "best": 8,
+     "worst": 4
+    },
+    "76": {
+     "best": 26,
+     "worst": 0
+    },
+    "77": {
+     "best": 3,
+     "worst": 19
+    },
+    "78": {
+     "best": 28,
+     "worst": 0
+    },
+    "79": {
+     "best": 3,
+     "worst": 5
+    },
+    "80": {
+     "best": 0,
+     "worst": 15
+    },
+    "81": {
+     "best": 0,
+     "worst": 52
+    },
+    "82": {
+     "best": 26,
+     "worst": 1
+    },
+    "83": {
+     "best": 9,
+     "worst": 3
+    },
+    "84": {
+     "best": 5,
+     "worst": 4
+    },
+    "85": {
+     "best": 11,
+     "worst": 4
+    },
+    "86": {
+     "best": 12,
+     "worst": 2
+    },
+    "87": {
+     "best": 29,
+     "worst": 1
+    },
+    "88": {
+     "best": 29,
+     "worst": 1
+    }
+   },
+   "comments": [
+    "Chaotic in the best way.",
+    "Peak BurrICold.",
+    "Mostly vibes, a few actual laws."
+   ]
+  },
+  "Ethan 2": {
+   "n": 60,
+   "picks": 1,
+   "bills": {
+    "89": {
+     "best": 0,
+     "worst": 22
+    },
+    "90": {
+     "best": 10,
+     "worst": 0
+    },
+    "91": {
+     "best": 0,
+     "worst": 32
+    },
+    "92": {
+     "best": 4,
+     "worst": 4
+    },
+    "93": {
+     "best": 10,
+     "worst": 2
+    },
+    "94": {
+     "best": 36,
+     "worst": 0
+    }
+   },
+   "comments": [
+    "Strong start, quiet middle.",
+    "Mostly vibes, a few actual laws."
+   ]
+  },
+  "Maxx 2": {
+   "n": 59,
+   "picks": 1,
+   "bills": {
+    "95": {
+     "best": 2,
+     "worst": 38
+    },
+    "96": {
+     "best": 46,
+     "worst": 0
+    },
+    "97": {
+     "best": 5,
+     "worst": 9
+    },
+    "98": {
+     "best": 3,
+     "worst": 7
+    },
+    "99": {
+     "best": 3,
+     "worst": 5
+    }
+   },
+   "comments": [
+    "Chaotic in the best way.",
+    "The repeals were the real legislation.",
+    "A masterclass in absurdity.",
+    "Strong start, quiet middle.",
+    "I only remember one bill, but it was a good one."
+   ]
+  },
+  "Carter 2": {
+   "n": 57,
+   "picks": 3,
+   "bills": {
+    "100": {
+     "best": 5,
+     "worst": 2
+    },
+    "101": {
+     "best": 3,
+     "worst": 5
+    },
+    "102": {
+     "best": 1,
+     "worst": 22
+    },
+    "103": {
+     "best": 1,
+     "worst": 24
+    },
+    "104": {
+     "best": 2,
+     "worst": 12
+    },
+    "105": {
+     "best": 1,
+     "worst": 23
+    },
+    "106": {
+     "best": 3,
+     "worst": 9
+    },
+    "107": {
+     "best": 36,
+     "worst": 1
+    },
+    "108": {
+     "best": 2,
+     "worst": 17
+    },
+    "109": {
+     "best": 1,
+     "worst": 24
+    },
+    "110": {
+     "best": 1,
+     "worst": 8
+    },
+    "111": {
+     "best": 29,
+     "worst": 0
+    },
+    "112": {
+     "best": 8,
+     "worst": 6
+    },
+    "113": {
+     "best": 7,
+     "worst": 6
+    },
+    "114": {
+     "best": 5,
+     "worst": 9
+    },
+    "115": {
+     "best": 26,
+     "worst": 3
+    },
+    "116": {
+     "best": 40,
+     "worst": 0
+    }
+   },
+   "comments": [
+    "Honestly underrated.",
+    "The repeals were the real legislation.",
+    "Needed more bills, honestly.",
+    "A masterclass in absurdity."
+   ]
+  },
+  "Christian": {
+   "n": 56,
+   "picks": 2,
+   "bills": {
+    "117": {
+     "best": 1,
+     "worst": 14
+    },
+    "118": {
+     "best": 2,
+     "worst": 5
+    },
+    "119": {
+     "best": 4,
+     "worst": 9
+    },
+    "120": {
+     "best": 3,
+     "worst": 8
+    },
+    "121": {
+     "best": 30,
+     "worst": 0
+    },
+    "122": {
+     "best": 0,
+     "worst": 49
+    },
+    "123": {
+     "best": 15,
+     "worst": 1
+    },
+    "124": {
+     "best": 14,
+     "worst": 0
+    },
+    "125": {
+     "best": 3,
+     "worst": 3
+    },
+    "126": {
+     "best": 12,
+     "worst": 0
+    },
+    "127": {
+     "best": 27,
+     "worst": 1
+    },
+    "128": {
+     "best": 1,
+     "worst": 17
+    },
+    "129": {
+     "best": 0,
+     "worst": 5
+    }
+   },
+   "comments": [
+    "Great first week, rough finish.",
+    "Would absolutely vote for this again.",
+    "Did not expect that to pass."
+   ]
+  }
+ }
+}
