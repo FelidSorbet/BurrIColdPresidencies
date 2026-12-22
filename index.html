@@ -14,7 +14,7 @@
   --decl:#4349C0; --manu:#4CAF50; --auto:#E4E73B; --rep:#ff4444;   /* bill types (used everywhere) */
   --flag-blue:#1236d4; --flag-black:#0b0b0d; --silver:#d7dae4; --paper:#eceef4; --ink:#12151f;
   --panel:5,7,15;                 /* RGB of the translucent timeline panel */
-  --backdrop:url(img/backdrop.jpg);
+  --rp:#8a93ab;                   /* repealed bills (grey) */
   --head:"Oswald","Impact",sans-serif; --body:"Libre Caslon Text",Georgia,serif;
   --ph:68px; --ml:64px; --sx:28px;  /* portrait size, left gutter, spine x-position */
   --stripes:linear-gradient(var(--flag-blue) 0 24%,#fff 24% 33%,var(--flag-black) 33% 67%,#fff 67% 76%,var(--flag-blue) 76%);
@@ -22,12 +22,13 @@
 @media(max-width:600px){:root{--ph:52px;--ml:42px;--sx:16px}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#05070f var(--backdrop) center/cover fixed no-repeat;color:var(--paper);font:16px/1.6 var(--body);overflow-x:hidden}
+body{margin:0;background:#05070f;color:var(--paper);font:16px/1.6 var(--body);overflow-x:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 .stripe{height:18px;background:var(--stripes)}
-.hero{height:200px;background:var(--stripes);display:grid;place-items:center}
-.hero svg{width:150px;height:150px;filter:drop-shadow(0 4px 10px #000a)}
+.bg{position:fixed;inset:0;z-index:-1;background:#05070f}
+.bg i{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.8s ease}
+.bg i.on{opacity:1}
 .panel{width:min(900px,100%);background:linear-gradient(90deg,rgba(var(--panel),.94) 0,rgba(var(--panel),.86) 62%,rgba(var(--panel),0) 100%);padding:0 34px 0 22px}
 @media(max-width:900px){.panel{background:rgba(var(--panel),.9);padding:0 14px}}
 .title{padding:34px 0 22px}
@@ -47,20 +48,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ph{position:relative;flex:none;display:block;width:var(--ph);height:var(--ph);border-radius:50%;border:3px solid #fff;background:#1a2040;overflow:hidden}
 .ph::before{content:attr(data-i);position:absolute;inset:0;display:grid;place-items:center;font:600 1.4rem var(--head);color:var(--silver)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.bills{display:grid;grid-template-rows:repeat(var(--rows),1fr);grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-flow:column;gap:0 10px;padding:6px 0}
-.chip{position:relative;display:flex;align-items:center;gap:8px;min-width:0;height:28px;align-self:center;background:rgba(var(--panel),.75);border:0;border-left:4px solid var(--c);padding:0 10px;text-align:left;font:.82rem/1 var(--body);transition:background .15s}
+.bills{padding:6px 0}
+.day{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:var(--dh)}
+.chip{position:relative;display:flex;align-items:center;gap:8px;flex:1 1 300px;max-width:420px;min-width:0;height:calc(var(--dh) - 4px);background:rgba(var(--panel),.75);border:0;border-left:4px solid var(--c);padding:0 10px;text-align:left;font:.82rem/1 var(--body);transition:background .15s}
 .chip:hover{background:rgba(255,255,255,.15)}
 .chip .t{flex:none;color:var(--c);font:500 .72rem var(--head);letter-spacing:.04em}
 .chip .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip.c0::before{content:"";position:absolute;left:calc(var(--sx) - var(--ml) - 10px);top:50%;width:12px;height:12px;translate:0 -50%;border-radius:50%;background:var(--c);border:2px solid #05070f}
 .chip.c0::after{content:"";position:absolute;left:calc(var(--sx) - var(--ml) - 4px);width:calc(var(--ml) - var(--sx));top:50%;border-top:2px solid var(--c);opacity:.6}
-.chip.rp{opacity:.55}.chip.rp .n{text-decoration:line-through}
+.chip.rp{--c:var(--rp)}
+.chip .d{flex:none;margin-left:auto;font:500 .7rem var(--head);color:#8f9cbd}
 .decl{--c:var(--decl)}.manu{--c:var(--manu)}.auto{--c:var(--auto)}.rep{--c:var(--rep)}
 body.h-decl .chip.decl,body.h-manu .chip.manu,body.h-auto .chip.auto,body.h-rep .chip.rep,body.h-rp .chip.rp{display:none}
-@media(max-width:600px){.chip .t{display:none}.chip{font-size:.76rem;padding:0 6px}}
+@media(max-width:600px){.chip .t{display:none}.chip{flex-basis:100%;max-width:none;font-size:.76rem;padding:0 6px}}
 .end{position:relative;display:flex;align-items:center;gap:12px;padding:10px 0 20px;font:600 1.3rem var(--head)}
 .end::before{content:"";position:absolute;left:calc(var(--sx) - var(--ml) - 15px);top:50%;width:22px;height:22px;translate:0 -50%;border-radius:50%;background:#fff;border:4px solid var(--flag-blue)}
-.end svg{width:70px;height:70px}
 .rv{opacity:0;translate:-14px 0;transition:opacity .6s ease,translate .6s ease}
 .rv.in{opacity:1;translate:0 0}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;transition:none}html{scroll-behavior:auto}}
@@ -97,20 +99,14 @@ dialog[open]{animation:pop .22s ease-out}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="flake" viewBox="-50 -50 100 100"><g stroke="currentColor" stroke-width="5.5" stroke-linecap="square" fill="none">
-<g id="arm"><path d="M0 0V-46M0 -20L-13 -33M0 -20L13 -33M0 -33L-9 -42M0 -33L9 -42"/></g>
-<use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/></g></symbol>
-<symbol id="emb" viewBox="-52 -52 104 104"><polygon points="0,-50 43,-25 43,25 0,50 -43,25 -43,-25" fill="#0b0b0d"/><use href="#flake" x="-33" y="-33" width="66" height="66" color="#fff"/></symbol>
-</defs></svg>
 <div class="stripe"></div>
-<header class="hero" id="hero"><svg viewBox="-52 -52 104 104" role="img" aria-label="BurrICold emblem"><use href="#emb"/></svg></header>
+<div class="bg" aria-hidden="true"></div>
 <div class="bar" role="group" aria-label="Filter bills">
   <button class="chipf" style="--c:var(--decl)" data-k="decl" aria-pressed="true">Declarative</button>
   <button class="chipf" style="--c:var(--manu)" data-k="manu" aria-pressed="true">Manual</button>
   <button class="chipf" style="--c:var(--auto)" data-k="auto" aria-pressed="true">Automatic</button>
   <button class="chipf" style="--c:var(--rep)" data-k="rep" aria-pressed="true">Repeal</button>
-  <button class="chipf" style="--c:#8a93ab" data-k="rp" aria-pressed="true">Repealed bills</button>
+  <button class="chipf" style="--c:var(--rp)" data-k="rp" aria-pressed="true">Repealed bills</button>
 </div>
 <main class="panel">
   <div class="title"><h1>The BurrICold Presidency</h1><p id="sub">Loading the record…</p></div>
@@ -131,9 +127,10 @@ dialog[open]{animation:pop .22s ease-out}
 const CONFIG={
   dataUrl:'presidencies.json',
   scheduledEnd:'2026-12-24',   // end date for whoever is still in office
-  segment:420,                 // height of every president's stretch (px)
+  dayHeight:{desktop:26,mobile:32}, // px per day of a presidency (line length = days x this)
+  backdropSeconds:12,          // time each backdrop is shown (img/backdrop-1.jpg, -2.jpg, ...)
+  backdropMax:20,              // highest backdrop number to look for
   endLabel:'Congress',
-  flagImage:'',                // optional: e.g. 'img/flag.jpg' to replace the CSS flag in the hero
   animate:true
 };
 /* ===== PROFILES: a = record analysis, f = why the compared figure fits ===== */
@@ -193,7 +190,12 @@ function photo(src,label,cls){
   return d;
 }
 const stat=(n,l)=>{const d=el('div');d.append(el('b',0,n),el('span',0,l));return d};
-if(CONFIG.flagImage)$('#hero').style.background=`url(${CONFIG.flagImage}) center/cover`;
+(async()=>{ // non-random backdrop cycle: backdrop-1, backdrop-2, ... in order
+  const bg=$('.bg'),ok=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(1);i.onerror=()=>r(0);i.src=u});
+  for(let n=1;n<=CONFIG.backdropMax;n++){const u=`img/backdrop-${n}.jpg`;if(!await ok(u))break;const d=el('i');d.style.backgroundImage=`url(${u})`;bg.append(d)}
+  const L=[...bg.children];if(!L.length)return;let k=0;L[0].classList.add('on');
+  if(L.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{L[k].classList.remove('on');k=(k+1)%L.length;L[k].classList.add('on')},CONFIG.backdropSeconds*1000);
+})();
 
 fetch(CONFIG.dataUrl).then(r=>r.json()).then(data=>{
   Object.values(data.presidencies).forEach(p=>p.terms.forEach((t,i)=>{
@@ -207,27 +209,34 @@ fetch(CONFIG.dataUrl).then(r=>r.json()).then(data=>{
   mob.addEventListener('change',build);
 }).catch(e=>{$('#sub').textContent='Could not load '+CONFIG.dataUrl+'. Run a local server or check the path. ('+e.message+')'});
 
+const d0=s=>{const x=new Date(s);return Date.UTC(x.getFullYear(),x.getMonth(),x.getDate())};
 function build(){
   const tl=$('#tl');tl.textContent='';
   io&&io.disconnect();
   io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
   const rv=(e,i)=>{if(CONFIG.animate){e.classList.add('rv');e.style.transitionDelay=(i%6)*40+'ms';io.observe(e)}};
-  const m=mob.matches;
+  tl.style.setProperty('--dh',(mob.matches?CONFIG.dayHeight.mobile:CONFIG.dayHeight.desktop)+'px');
   terms.forEach(t=>{
-    const n=t.bills.length,cols=Math.min(m?2:3,Math.max(1,Math.ceil(n/(m?8:9)))),rows=Math.max(1,Math.ceil(n/cols));
+    const s0=d0(t.t.startDate),dayOf=b=>Math.max(1,Math.floor((d0(b.passedDate)-s0)/864e5)+1),by={};
+    t.bills.forEach(b=>(by[dayOf(b)]=by[dayOf(b)]||[]).push(b));
+    const len=Math.max(1,Math.round((d0(t.t.endDate||CONFIG.scheduledEnd)-s0)/864e5),...Object.keys(by).map(Number));
     const nd=el('button','node');nd.setAttribute('aria-label','Open dossier for '+t.label);
-    const tx=el('span');tx.append(el('b',0,t.label),el('small',0,fmt(t.t.startDate)+' to '+(t.t.endDate?fmt(t.t.endDate):fmt(CONFIG.scheduledEnd))),el('small',0,n+' bills'));
+    const tx=el('span');tx.append(el('b',0,t.p.firstName+' '+t.p.lastName),el('small',0,fmt(t.t.startDate)+' to '+(t.t.endDate?fmt(t.t.endDate):fmt(CONFIG.scheduledEnd))),el('small',0,t.bills.length+' bills'));
     nd.append(photo(t.pf.img&&IMG+t.pf.img,t.label),tx);nd.onclick=()=>showTerm(t);tl.append(nd);rv(nd,0);
-    const bl=el('div','bills');bl.style.cssText=`--rows:${rows};--cols:${cols};height:${Math.max(CONFIG.segment,rows*(m?32:36))}px`;
-    t.bills.forEach((b,k)=>{
-      const ty=typeOf(b),c=el('button',`chip ${ty.k}${b.repealed?' rp':''}${k<rows?' c0':''}`);
-      c.append(el('span','t',ty.n),el('span','n',`#${b.globalBillNumber} ${b.name}`));
-      c.setAttribute('aria-label',`${ty.n} bill ${b.globalBillNumber}: ${b.name}`);c.title=`#${b.globalBillNumber} ${b.name}`;
-      c.onclick=()=>showBill(b,t);bl.append(c);rv(c,k);
-    });
+    const bl=el('div','bills');
+    for(let d=1;d<=len;d++){
+      const row=el('div','day');
+      (by[d]||[]).forEach((b,k)=>{
+        const ty=typeOf(b),c=el('button',`chip ${ty.k}${b.repealed?' rp':''}${k?'':' c0'}`);
+        c.append(el('span','t',ty.n),el('span','n',`#${b.globalBillNumber} ${b.name}`),el('span','d','Day '+d));
+        c.setAttribute('aria-label',`${ty.n} bill ${b.globalBillNumber}: ${b.name}, day ${d}`);c.title=`#${b.globalBillNumber} ${b.name}`;
+        c.onclick=()=>showBill(b,t);row.append(c);rv(c,d);
+      });
+      bl.append(row);
+    }
     tl.append(bl);
   });
-  const e=el('div','end');e.innerHTML='<svg viewBox="-52 -52 104 104"><use href="#emb"/></svg>';e.append(el('span',0,CONFIG.endLabel));tl.append(e);rv(e,0);
+  const e=el('div','end',CONFIG.endLabel);tl.append(e);rv(e,0);
 }
 
 function show(c,html){dc.textContent='';dc.append(...html);dlg.style.setProperty('--c',c||'');dlg.showModal();dlg.scrollTop=0}
@@ -254,7 +263,7 @@ function showTerm(t){
 function showBill(b,t){
   const ty=typeOf(b),body=el('div','db'),tg=el('span','tag',ty.n);tg.style.setProperty('--c',ty.c);
   body.append(tg);
-  if(b.repealed){const r=el('span','tag','Repealed');r.style.setProperty('--c','#9aa0b3');body.append(r)}
+  if(b.repealed){const r=el('span','tag','Repealed');r.style.setProperty('--c','var(--rp)');body.append(r)}
   body.append(el('p','pre',b.description));
   const ln=(l,o)=>o&&body.append(el('p',0,`${l} #${o.globalBillNumber}, ${o.name}.`));
   if(ty===REP)ln('Repeals',byId[b.repealedByBillId]);
