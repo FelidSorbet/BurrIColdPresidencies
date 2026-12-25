@@ -21,6 +21,7 @@
 }
 @media(max-width:600px){:root{--ph:52px;--ml:42px;--sx:16px}}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 body{margin:0;background:#05070f;color:var(--paper);font:16px/1.6 var(--body);overflow-x:hidden}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -235,7 +236,7 @@ let terms=[],byId={},io,mob=matchMedia('(max-width:600px)');
 function photo(src,label,cls){
   const d=el('span','ph '+(cls||''));
   d.dataset.i=label.replace(/\d/g,'').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2);
-  if(src){const i=new Image();i.alt=label;i.onload=()=>d.append(i);i.src=src}
+  if(src){const i=new Image();i.alt=label;i.onload=()=>d.append(i);i.onerror=()=>console.warn('Image failed to load:',src);i.src=src}
   return d;
 }
 const stat=(n,l)=>{const d=el('div');d.append(el('b',0,n),el('span',0,l));return d};
