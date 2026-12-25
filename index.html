@@ -105,7 +105,7 @@ body.has-r #vtab.on{display:block}
 .spread i{flex:1;background:#5f7bff;border-radius:1px}
 .mock{--c:#ffd24a;font-size:.75rem}
 #board{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
-#board button{display:grid;grid-template-columns:2.2em auto 1fr 130px 3.6em;align-items:center;gap:12px;width:100%;background:rgba(255,255,255,.07);border:1px solid #ffffff30;border-left:5px solid var(--flag-blue);padding:8px 12px;text-align:left}
+#board button{display:grid;grid-template-columns:2.2em auto 1fr 130px 4.8em;align-items:center;gap:12px;width:100%;background:rgba(255,255,255,.07);border:1px solid #ffffff30;border-left:5px solid var(--flag-blue);padding:8px 12px;text-align:left}
 #board button:hover{background:rgba(255,255,255,.15)}
 #board li:first-child button{background:rgba(18,54,212,.35)}
 #board .pos2{font:600 1.5rem var(--head);text-align:center}
@@ -113,7 +113,7 @@ body.has-r #vtab.on{display:block}
 #board small{display:block;color:#b8bfd6;font-size:.75rem}
 #board .spread{width:130px;height:30px}
 #board .mr{text-align:right}
-@media(max-width:600px){#board button{grid-template-columns:2em auto 1fr 3.2em;gap:8px 10px}#board .spread{grid-column:1/-1;width:100%}}
+@media(max-width:600px){#board button{grid-template-columns:2em auto 1fr 4.6em;gap:8px 10px}#board .spread{grid-column:1/-1;width:100%}}
 dialog{width:min(660px,calc(100vw - 16px));max-height:90vh;padding:0;border:0;border-radius:6px;background:var(--paper);color:var(--ink);box-shadow:0 20px 60px #000c;overflow:auto}
 dialog::backdrop{background:#050a16d9}
 dialog[open]{animation:pop .22s ease-out}
@@ -262,7 +262,7 @@ fetch(CONFIG.dataUrl).then(r=>r.json()).then(async data=>{
 let R=null,active=null,rankOf={},rt;
 const wide=matchMedia('(min-width:1300px)');
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setActive(e.target.dataset.i!=null?+e.target.dataset.i:null)}),{rootMargin:'-30% 0px -65% 0px'});
-function initResults(r){R=r;Object.entries(r.standings).sort((a,b)=>a[1].meanRank-b[1].meanRank).forEach(([k],i)=>rankOf[k]=i+1);document.body.classList.add('has-r')}
+function initResults(r){R=r;Object.entries(r.standings).sort((a,b)=>a[1].meanRank-b[1].meanRank||(a[1].median-b[1].median)||0).forEach(([k],i)=>rankOf[k]=i+1);document.body.classList.add('has-r')}
 function spread(ranks){const m=Math.max(...ranks,1),w=el('span','spread');ranks.forEach((v,i)=>{const b=el('i');b.style.height=Math.max(4,v/m*100)+'%';b.title=`Rank ${i+1}: ${v} voters`;w.append(b)});return w}
 function voteBlock(t){
   const d=R&&R.terms&&R.terms[t.label],st=R&&R.standings[t.label];if(!d)return null;
@@ -285,7 +285,7 @@ function voteBlock(t){
   tg.onclick=()=>{full=!full;draw()};draw();sh.append(tg);box.append(sh);
   const cm=d.comments||[];
   if(cm.length){const nw=el('div','notes'),bt=el('button','more');let open=false;
-    const dr=()=>{nw.textContent='';cm.slice(0,open?cm.length:3).forEach(c=>nw.append(el('p','note',c)));bt.hidden=cm.length<=3;bt.textContent=open?'Show fewer comments':`Show ${cm.length-3} more comments`};
+    const dr=()=>{nw.textContent='';cm.slice(0,open?cm.length:3).forEach(c=>nw.append(el('p','note',c.length>400?c.slice(0,400).trimEnd()+'\u2026':c)));bt.hidden=cm.length<=3;bt.textContent=open?'Show fewer comments':`Show ${cm.length-3} more comments`};
     bt.onclick=()=>{open=!open;dr()};dr();box.append(el('h4',0,'Comments'),nw,bt)}
   return box;
 }
@@ -300,12 +300,12 @@ function setActive(i){if(i===active)return;active=i;renderRail()}
 function buildBoard(){
   const sec=$('#standings');if(!R){sec.hidden=true;return}
   sec.hidden=false;$('#smock').hidden=!R.mock;
-  $('#stnote').textContent=`${R.respondents} voters. Terms are ordered by mean rank, where 1 is best. Each bar group shows how many voters placed a term at ranks 1 through 12, left to right.`+(R.asOf?` Results as of ${fmt(R.asOf+'T12:00:00')}.`:'');
+  $('#stnote').textContent=`${R.respondents} people responded, and not everyone ranked every term, so each row shows how many rankings it received. Terms are ordered by mean rank, where 1 is best. The bars show how many voters placed a term at ranks 1 through 12, left to right.`+(R.asOf?` Results as of ${fmt(R.asOf+'T12:00:00')}.`:'');
   const ol=$('#board');ol.textContent='';
   terms.filter(t=>rankOf[t.label]).sort((a,b)=>rankOf[a.label]-rankOf[b.label]).forEach(t=>{
     const li=el('li'),b=el('button'),nm=el('span'),mr=el('span','mr');
     nm.append(el('b',0,t.p.firstName+' '+t.p.lastName),el('small',0,t.label+', '+fmt(t.t.startDate)));
-    mr.append(el('b',0,R.standings[t.label].meanRank.toFixed(1)),el('small',0,'mean rank'));
+    mr.append(el('b',0,R.standings[t.label].meanRank.toFixed(1)),el('small',0,'mean of '+R.standings[t.label].n));
     b.append(el('span','pos2',rankOf[t.label]),photo(t.pf.img&&IMG+t.pf.img,t.label),nm,spread(R.standings[t.label].ranks),mr);
     b.setAttribute('aria-label',`Rank ${rankOf[t.label]}: ${t.label}`);b.onclick=()=>showTerm(t);li.append(b);ol.append(li)});
 }
